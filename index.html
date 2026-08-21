@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>กบข. Smart Advisory & Portfolio Planner | 14 แผน กบข. & วิเคราะห์เรียลไทม์ (BCLC23)</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Supabase JS Client CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Prompt & Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            prompt: ['Prompt', 'sans-serif'],
+            sarabun: ['Sarabun', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 🎨 Theme Dynamic Gradients & Styling */
+    /* 1. Classic Navy (Default) */
+    body.theme-navy {
+      background-color: #F1F5F9;
+      --hero-gradient: linear-gradient(135deg, #0A2540 0%, #1E3A8A 50%, #0F3460 100%);
+      --accent-color: #F59E0B;
+      --accent-hover: #D97706;
+      --btn-primary: #1E3A8A;
+      --btn-primary-hover: #1E40AF;
+      --header-text: #FFFFFF;
+      --badge-bg: #FEF3C7;
+      --badge-text: #92400E;
+    }
+
+    /* 2. 🌿 Green-White (เขียว-ขาว) */
+    body.theme-green {
+      background-color: #F0FDF4;
+      --hero-gradient: linear-gradient(135deg, #047857 0%, #10B981 50%, #059669 100%);
+      --accent-color: #10B981;
+      --accent-hover: #059669;
+      --btn-primary: #059669;
+      --btn-primary-hover: #047857;
+      --header-text: #FFFFFF;
+      --badge-bg: #DCFCE7;
+      --badge-text: #166534;
+    }
+
+    /* 3. 🍊 Orange-White (ส้ม-ขาว) */
+    body.theme-orange {
+      background-color: #FFF7ED;
+      --hero-gradient: linear-gradient(135deg, #C2410C 0%, #F97316 50%, #EA580C 100%);
+      --accent-color: #F97316;
+      --accent-hover: #EA580C;
+      --btn-primary: #EA580C;
+      --btn-primary-hover: #C2410C;
+      --header-text: #FFFFFF;
+      --badge-bg: #FFEDD5;
+      --badge-text: #9A3412;
+    }
+
+    /* 4. 💜 Purple-White (ม่วง-ขาว) */
+    body.theme-purple {
+      background-color: #FAF5FF;
+      --hero-gradient: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 50%, #7C3AED 100%);
+      --accent-color: #8B5CF6;
+      --accent-hover: #7C3AED;
+      --btn-primary: #7C3AED;
+      --btn-primary-hover: #6D28D9;
+      --header-text: #FFFFFF;
+      --badge-bg: #F3E8FF;
+      --badge-text: #6B21A8;
+    }
+
+    /* 5. 🌸 Pink-White (ชมพู-ขาว) */
+    body.theme-pink {
+      background-color: #FDF2F8;
+      --hero-gradient: linear-gradient(135deg, #BE185D 0%, #EC4899 50%, #DB2777 100%);
+      --accent-color: #EC4899;
+      --accent-hover: #DB2777;
+      --btn-primary: #DB2777;
+      --btn-primary-hover: #BE185D;
+      --header-text: #FFFFFF;
+      --badge-bg: #FCE7F3;
+      --badge-text: #9D174D;
+    }
+
+    .theme-header {
+      background: var(--hero-gradient);
+    }
+    .theme-btn-primary {
+      background-color: var(--btn-primary);
+    }
+    .theme-btn-primary:hover {
+      background-color: var(--btn-primary-hover);
+    }
+    .theme-accent-badge {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .card-shadow {
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 24px;
+      width: 24px;
+      border-radius: 50%;
+      background: var(--accent-color, #F59E0B);
+      cursor: pointer;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="theme-navy text-slate-800 flex flex-col min-h-screen pb-20 md:pb-0">
+
+  <!-- ========================================================================= -->
+  <!-- 🔔 Toast Notification Container -->
+  <!-- ========================================================================= -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col space-y-3 max-w-xs sm:max-w-sm"></div>
+
+  <!-- ========================================================================= -->
+  <!-- 🔒 Top Supabase Config & Theme Selector Bar -->
+  <!-- ========================================================================= -->
+  <div id="config-banner" class="bg-slate-900 text-slate-300 text-xs py-2 px-3 sm:px-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+    
+    <div class="flex items-center space-x-2 overflow-x-auto py-0.5">
+      <!-- Developer Credit Badge -->
+      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+        <i class="fa-solid fa-code mr-1"></i> ผู้พัฒนา: BCLC23
+      </span>
+
+      <span class="text-slate-600 hidden sm:inline">|</span>
+
+      <span id="supabase-status-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5"></span>
+        <span id="supabase-status-text">พร้อมใช้งาน</span>
+      </span>
+    </div>
+
+    <!-- Theme Palette & Auth Actions -->
+    <div class="flex items-center space-x-2 sm:space-x-4">
+      
+      <!-- Theme Switcher Palette Dropdown -->
+      <div class="flex items-center space-x-1.5 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700">
+        <span class="text-[10px] text-slate-400 hidden sm:inline"><i class="fa-solid fa-palette"></i> ธีม:</span>
+        <button onclick="setTheme('navy')" title="ธีมคลาสสิก กรมท่า" class="w-4 h-4 rounded-full bg-blue-900 border border-white/50 hover:scale-110 transition"></button>
+        <button onclick="setTheme('green')" title="ธีมโหมดสว่าง เขียว-ขาว" class="w-4 h-4 rounded-full bg-emerald-500 border border-white/50 hover:scale-110 transition"></button>
+        <button onclick="setTheme('orange')" title="ธีมโหมดสว่าง ส้ม-ขาว" class="w-4 h-4 rounded-full bg-orange-500 border border-white/50 hover:scale-110 transition"></button>
+        <button onclick="setTheme('purple')" title="ธีมโหมดสว่าง ม่วง-ขาว" class="w-4 h-4 rounded-full bg-purple-500 border border-white/50 hover:scale-110 transition"></button>
+        <button onclick="setTheme('pink')" title="ธีมโหมดสว่าง ชมพู-ขาว" class="w-4 h-4 rounded-full bg-pink-500 border border-white/50 hover:scale-110 transition"></button>
+      </div>
+
+      <button onclick="openConfigModal()" class="hover:text-white transition flex items-center space-x-1 text-slate-300 text-xs">
+        <i class="fa-solid fa-key text-amber-400"></i>
+        <span class="hidden sm:inline">Supabase Key</span>
+      </button>
+
+      <div id="auth-actions-nav" class="flex items-center space-x-2">
+        <button onclick="openAuthModal('login')" class="bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded-lg text-xs font-medium transition">
+          เข้าสู่ระบบ
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 🧭 Main Header & Navigation -->
+  <!-- ========================================================================= -->
+  <header class="theme-header text-white sticky top-0 z-30 shadow-md transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Logo & Brand -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white text-slate-900 flex items-center justify-center shadow-lg font-extrabold text-xl sm:text-2xl">
+            <i class="fa-solid fa-chart-pie text-amber-500"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="font-bold text-base sm:text-xl tracking-tight text-white">กบข. Smart Advisory</span>
+              <span class="bg-amber-400 text-slate-900 font-bold text-[10px] px-1.5 py-0.5 rounded-full uppercase">BCLC23</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-white/80">ระบบวิเคราะห์ 14 แผน กบข. เชิงเทคนิค & ปัจจัยพื้นฐานเรียลไทม์</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs (5 Tabs) -->
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <button onclick="switchTab('dashboard')" id="nav-btn-dashboard" class="tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition flex items-center space-x-1.5 bg-white/20 text-white shadow-sm">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>ภาพรวม & เกษียณ</span>
+          </button>
+          <button onclick="switchTab('plans')" id="nav-btn-plans" class="tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition flex items-center space-x-1.5 text-white/80 hover:bg-white/10 hover:text-white">
+            <i class="fa-solid fa-book-open-reader text-amber-300"></i>
+            <span>14 แผน & วิเคราะห์เรียลไทม์</span>
+          </button>
+          <button onclick="switchTab('diy')" id="nav-btn-diy" class="tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition flex items-center space-x-1.5 text-white/80 hover:bg-white/10 hover:text-white">
+            <i class="fa-solid fa-sliders text-amber-300"></i>
+            <span>จัดพอร์ต DIY & กลยุทธ์</span>
+          </button>
+          <button onclick="switchTab('tracker')" id="nav-btn-tracker" class="tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition flex items-center space-x-1.5 text-white/80 hover:bg-white/10 hover:text-white">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>ประวัติ</span>
+          </button>
+          <button onclick="switchTab('settings')" id="nav-btn-settings" class="tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition flex items-center space-x-1.5 text-white/80 hover:bg-white/10 hover:text-white">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>ข้อมูลส่วนตัว</span>
+          </button>
+        </nav>
+
+        <!-- User Quick Info (Desktop) -->
+        <div class="hidden lg:flex items-center space-x-2 text-xs bg-black/20 backdrop-blur px-3 py-1.5 rounded-xl border border-white/10 text-white">
+          <i class="fa-solid fa-shield-halved text-amber-300"></i>
+          <span id="quick-user-status">สมาชิก กบข. (Demo)</span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 🛡️ Educational Disclaimer Alert -->
+  <!-- ========================================================================= -->
+  <div class="bg-amber-50/90 border-b border-amber-200">
+    <div class="max-w-7xl mx-auto py-2 px-3 sm:px-6 lg:px-8 flex items-center justify-between text-[11px] sm:text-xs text-amber-900">
+      <div class="flex items-center space-x-2">
+        <i class="fa-solid fa-shield-heart text-amber-600 text-sm flex-shrink-0"></i>
+        <span>
+          <strong>คำชี้แจง:</strong> เครื่องมือนี้จัดทำขึ้นโดย <strong>BCLC23</strong> เพื่อการวิเคราะห์จำลองและคำแนะนำเชิงการศึกษา มีข้อมูล 14 แผนการลงทุน กบข. ไม่มีการขอรหัสผ่านหรือ PIN
+        </span>
+      </div>
+      <button onclick="this.parentElement.parentElement.style.display='none'" class="text-amber-700 hover:text-amber-900 ml-2">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 📦 Main Content Area -->
+  <!-- ========================================================================= -->
+  <main class="flex-grow max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+
+    <!-- ===================================================================== -->
+    <!-- 📊 TAB 1: ภาพรวมพอร์ต & คำนวณเกษียณ (Dashboard & Retirement Calculator) -->
+    <!-- ===================================================================== -->
+    <section id="tab-dashboard" class="space-y-4 sm:space-y-6">
+      
+      <!-- Top Overview KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+        
+        <!-- Card 1: ยอดเงิน กบข. ปัจจุบัน -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 card-shadow border border-slate-100 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1 sm:mb-2">
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500">ยอด กบข. ปัจจุบัน</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs sm:text-sm">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+          </div>
+          <div class="text-lg sm:text-2xl lg:text-3xl font-extrabold text-slate-900" id="card-current-balance">฿ 450,000</div>
+          <p class="text-[10px] sm:text-xs text-slate-500 mt-1.5 flex items-center truncate">
+            <span class="text-emerald-600 font-medium mr-1"><i class="fa-solid fa-check"></i> บันทึกล่าสุด</span>
+          </p>
+        </div>
+
+        <!-- Card 2: แผนการลงทุนปัจจุบัน -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 card-shadow border border-slate-100 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1 sm:mb-2">
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500">แผนลงทุนปัจจุบัน</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xs sm:text-sm">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+          </div>
+          <div class="text-base sm:text-xl lg:text-2xl font-bold text-slate-900 truncate" id="card-current-plan">แผนหลัก (กบข.)</div>
+          <p class="text-[10px] sm:text-xs text-slate-500 mt-1.5 truncate">
+            <span>ผลตอบแทน: <strong class="text-blue-600" id="card-plan-return">~4.5%/ปี</strong></span>
+          </p>
+        </div>
+
+        <!-- Card 3: อัตราเงินสะสมเพิ่ม -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 card-shadow border border-slate-100 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1 sm:mb-2">
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500">อัตราสะสม (สมาชิก)</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs sm:text-sm">
+              <i class="fa-solid fa-piggy-bank"></i>
+            </div>
+          </div>
+          <div class="text-lg sm:text-2xl lg:text-3xl font-extrabold text-emerald-600" id="card-saving-rate">3.0 %</div>
+          <p class="text-[10px] sm:text-xs text-slate-500 mt-1.5 truncate">
+            <span>(ปรับเพิ่มได้ถึง 30%)</span>
+          </p>
+        </div>
+
+        <!-- Card 4: เป้าหมายเกษียณอายุ 60 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 card-shadow border border-slate-100 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1 sm:mb-2">
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500">เป้าหมายเกษียณ</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-xs sm:text-sm">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+          </div>
+          <div class="text-lg sm:text-2xl lg:text-3xl font-extrabold text-purple-700 truncate" id="card-retirement-goal">฿ 5,000,000</div>
+          <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2">
+            <div id="goal-progress-bar" class="bg-purple-600 h-1.5 rounded-full transition-all duration-500" style="width: 25%"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Main Simulation & Interactive Calculator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+        
+        <!-- Left Column: Simulation Parameter Sliders -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 card-shadow border border-slate-100 space-y-4 sm:space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-bold text-slate-800 text-base sm:text-lg flex items-center space-x-2">
+              <i class="fa-solid fa-calculator text-amber-500"></i>
+              <span>ปรับตัวแปรจำลองเกษียณ</span>
+            </h3>
+            <button onclick="resetSimulationParams()" class="text-xs text-slate-500 hover:text-blue-600 underline">รีเซ็ต</button>
+          </div>
+
+          <!-- Parameter: เงินเดือนปัจจุบัน -->
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <span class="text-slate-600 font-medium">เงินเดือนปัจจุบัน</span>
+              <span class="font-bold text-slate-900" id="sim-salary-display">35,000 ฿</span>
+            </div>
+            <input type="range" id="sim-salary" min="15000" max="150000" step="1000" value="35000" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="runRetirementSimulation()">
+          </div>
+
+          <!-- Parameter: อัตราเงินสะสมเพิ่ม (3% - 30%) -->
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <span class="text-slate-600 font-medium">อัตราเงินสะสมสมาชิก (3% - 30%)</span>
+              <span class="font-bold text-emerald-600 text-sm sm:text-base" id="sim-saving-rate-display">3.0 %</span>
+            </div>
+            <input type="range" id="sim-saving-rate" min="3" max="30" step="1" value="3" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="runRetirementSimulation()">
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400 mt-1">
+              <span>3% (มาตรฐาน)</span>
+              <span>15% (แนะนำ)</span>
+              <span>30% (สูงสุด)</span>
+            </div>
+          </div>
+
+          <!-- Parameter: อัตราการขึ้นเงินเดือนต่อปี -->
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <span class="text-slate-600 font-medium">คาดการณ์เงินเดือนขึ้นต่อปี</span>
+              <span class="font-bold text-slate-900" id="sim-growth-display">3.0 %</span>
+            </div>
+            <input type="range" id="sim-growth" min="0" max="8" step="0.5" value="3" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="runRetirementSimulation()">
+          </div>
+
+          <!-- Parameter: อายุปัจจุบัน & ปีที่เหลือ -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200/70 text-center sm:text-left">
+              <span class="text-[11px] text-slate-500 block">อายุปัจจุบัน</span>
+              <span class="text-base sm:text-lg font-bold text-slate-800" id="sim-current-age">32 ปี</span>
+            </div>
+            <div class="bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200/70 text-center sm:text-left">
+              <span class="text-[11px] text-slate-500 block">เวลารับราชการที่เหลือ</span>
+              <span class="text-base sm:text-lg font-bold text-blue-600" id="sim-years-left">28 ปี</span>
+            </div>
+          </div>
+
+          <!-- Calculation Summary Highlight Box -->
+          <div class="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-4 sm:p-5 space-y-2 shadow-md">
+            <div class="text-[11px] sm:text-xs font-semibold text-amber-300 flex items-center space-x-1.5">
+              <i class="fa-solid fa-sparkles"></i>
+              <span>คาดการณ์ยอด กบข. เมื่ออายุ 60 ปี</span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white" id="sim-projected-total">฿ 6,420,500</div>
+            <div class="text-[11px] sm:text-xs text-blue-200 flex justify-between border-t border-white/10 pt-2">
+              <span>เงินสะสมต้น: <strong id="sim-total-principal" class="text-white">฿ 2.4M</strong></span>
+              <span>ดอกเบี้ยทบต้น: <strong id="sim-total-returns" class="text-emerald-400">฿ 4.0M</strong></span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Interactive Projection Chart (Span 2) -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 card-shadow border border-slate-100 lg:col-span-2 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg">แบบจำลองการเติบโตถึงอายุ 60 ปี</h3>
+                <p class="text-xs text-slate-500">จำลองพลังดอกเบี้ยทบต้นเปรียบเทียบ 3 แผน</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-xs">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                  <span class="w-2 h-2 rounded-full bg-slate-400 mr-1"></span> พอร์ตเดิม (3%)
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1"></span> พอร์ตออมเพิ่ม
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-amber-500 mr-1"></span> แผนแนะนำ DIY
+                </span>
+              </div>
+            </div>
+
+            <!-- Canvas for Chart.js -->
+            <div class="relative h-64 sm:h-80 w-full">
+              <canvas id="retirementGrowthChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Insight Tips Below Chart -->
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700 flex items-start space-x-2.5">
+            <i class="fa-solid fa-lightbulb text-amber-500 text-sm mt-0.5 flex-shrink-0"></i>
+            <div>
+              <strong class="text-slate-900">คำแนะนำจาก BCLC23 Smart Engine:</strong>
+              <span id="ai-retirement-tip">
+                การเพิ่มอัตราเงินสะสมเป็น 10-15% ร่วมกับการเลือกแผนที่มีสัดส่วนหุ้นโลกเพื่อสร้างผลตอบแทน จะช่วยให้ยอดเงินเกษียณปลายทางเพิ่มขึ้นได้อย่างก้าวกระโดด
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 📑 TAB 2: คลัง 14 แผน กบข. & วิเคราะห์เรียลไทม์ (14 GPF Plans Explorer & Real-Time AI) -->
+    <!-- ===================================================================== -->
+    <section id="tab-plans" class="space-y-4 sm:space-y-6 hidden">
+      
+      <!-- Real-Time AI Recommendation Hero Card -->
+      <div class="theme-header text-white rounded-3xl p-5 sm:p-7 shadow-lg relative overflow-hidden space-y-4">
+        
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="inline-flex items-center space-x-2 bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full shadow-sm">
+              <i class="fa-solid fa-microchip-ai"></i>
+              <span>DUAL-ENGINE REAL-TIME ADVISOR (BCLC23)</span>
+            </div>
+            <h2 class="text-xl sm:text-3xl font-extrabold text-white">วิเคราะห์เชิงเทคนิค & ปัจจัยพื้นฐาน 14 แผน กบข.</h2>
+            <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+              ระบบประมวลผลสัญญาณตลาดปัจจุบัน (Macro Cycle, Fed Rate, Inflation, SET Valuation) ร่วมกับข้อมูลส่วนตัวและอายุราชการของคุณแบบเรียลไทม์
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 items-center">
+            <button onclick="runRealTimePlanAnalysis()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 py-3 rounded-2xl shadow-xl transition flex items-center space-x-2 text-xs sm:text-sm">
+              <i class="fa-solid fa-arrows-rotate fa-spin-hover"></i>
+              <span>ประมวลผลวิเคราะห์เรียลไทม์ ณ ปัจจุบัน</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-Time Top 3 AI Recommended Plans Container -->
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/20 text-slate-900 space-y-3">
+          <div class="flex items-center justify-between text-white">
+            <h3 class="font-bold text-sm sm:text-base flex items-center space-x-2">
+              <i class="fa-solid fa-trophy text-amber-300"></i>
+              <span>3 แผนที่ระบบวิเคราะห์ว่า "เหมาะสมที่สุด ณ เวลานี้" สำหรับคุณ:</span>
+            </h3>
+            <span class="text-[11px] text-blue-200">อิงข้อมูลอายุ & สภาวะตลาด</span>
+          </div>
+
+          <!-- Top 3 Grid -->
+          <div id="top-recommended-plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- Dynamic Render by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Filter and Search Bar for 14 Plans -->
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 flex flex-col md:flex-row items-center justify-between gap-3">
+        
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
+          <button onclick="filterPlans('all')" id="plan-filter-all" class="plan-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition">
+            ทั้งหมด (14 แผน)
+          </button>
+          <button onclick="filterPlans('lifecycle')" id="plan-filter-lifecycle" class="plan-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            ตามอายุ/เป้าหมาย
+          </button>
+          <button onclick="filterPlans('equity')" id="plan-filter-equity" class="plan-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            หุ้น (ไทย/โลก)
+          </button>
+          <button onclick="filterPlans('fixed_income')" id="plan-filter-fixed_income" class="plan-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            ตราสารหนี้
+          </button>
+          <button onclick="filterPlans('alternative')" id="plan-filter-alternative" class="plan-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            ทางเลือก (ทองคำ/อสังหาฯ)
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 transform -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="plan-search-input" oninput="searchPlans()" placeholder="ค้นหาแผน เช่น วายุภักษ์, ทองคำ, ซะรีอะฮ์..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs focus:outline-none focus:border-blue-600">
+        </div>
+
+      </div>
+
+      <!-- 14 Plans Grid Container -->
+      <div id="all-plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 🎯 TAB 3: เครื่องมือจัดพอร์ต DIY & กลยุทธ์ (DIY Simulator & Tactical Market Advisor) -->
+    <!-- ===================================================================== -->
+    <section id="tab-diy" class="space-y-4 sm:space-y-6 hidden">
+      
+      <!-- Top Banner for Smart Recommendation -->
+      <div class="theme-header text-white rounded-2xl p-5 sm:p-6 shadow-md relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1 max-w-2xl">
+            <div class="inline-flex items-center space-x-1.5 bg-amber-400 text-slate-900 text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>SMART ALLOCATION (LIFE-PATH MODEL)</span>
+            </div>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-white">ระบบจัดแผนผสมเอง DIY & กลยุทธ์ตามอายุ</h2>
+            <p class="text-xs sm:text-sm text-white/90" id="diy-recommendation-desc">
+              สมาชิกอายุต่ำกว่า 40 ปี: มีระยะเวลาลงทุนยาว แนะนำให้มีสัดส่วนหุ้นรวม (ไทย+ต่างประเทศ) 60-70% เพื่อสร้างผลตอบแทนระยะยาว
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="applyPresetPlan('recommended')" class="w-full sm:w-auto bg-white text-slate-900 hover:bg-amber-50 font-bold px-4 py-2.5 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-xs sm:text-sm">
+              <i class="fa-solid fa-circle-check text-emerald-600"></i>
+              <span>ปรับตามสัดส่วนแนะนำ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- 📊 AI TACTICAL MARKET ADVISOR & TECHNICAL ANALYSIS -->
+      <!-- ================================================================= -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-slate-100 space-y-4">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                <i class="fa-solid fa-chart-candlestick mr-1"></i> TECHNICAL & MACRO
+              </span>
+              <h3 class="font-bold text-slate-900 text-base sm:text-lg">วิเคราะห์สภาวะตลาด & กราฟเทคนิค (Tactical Market Plans)</h3>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">เลือกสถานการณ์ตลาดเพื่อปรับสัดส่วนกลยุทธ์เชิงรุกตามสัญญาณทางเทคนิคอล</p>
+          </div>
+          
+          <!-- Market Sentiment Badge -->
+          <div class="flex items-center space-x-2 text-xs">
+            <span class="text-slate-500">สัญญาณตลาดรวม:</span>
+            <span id="market-regime-status-badge" class="px-2.5 py-1 rounded-xl font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center space-x-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              <span>Bullish / Risk-On</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Asset Technical Signals Grid (5 Assets) -->
+        <div>
+          <div class="text-xs font-semibold text-slate-700 mb-2 flex items-center justify-between">
+            <span><i class="fa-solid fa-satellite-dish text-blue-600 mr-1"></i> สัญญาณเทคนิคอลประจำสินทรัพย์ กบข. (Technical Indicators):</span>
+            <span class="text-[11px] text-slate-400">อัปเดตล่าสุด: สัปดาห์ปัจจุบัน</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+            
+            <!-- Global Equity -->
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <strong class="text-blue-950 font-bold truncate">หุ้นโลก (Global)</strong>
+                <span class="text-[10px] font-bold text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">Bullish</span>
+              </div>
+              <p class="text-[11px] text-slate-600">EMA50 > EMA200 (ขาขึ้น)</p>
+              <div class="text-[10px] text-blue-700 font-medium">RSI: 62 (Momentum สูง)</div>
+            </div>
+
+            <!-- Thai Equity -->
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-2.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <strong class="text-indigo-950 font-bold truncate">หุ้นไทย (SET)</strong>
+                <span class="text-[10px] font-bold text-amber-600 bg-amber-100 px-1.5 py-0.5 rounded">Sideways</span>
+              </div>
+              <p class="text-[11px] text-slate-600">เกาะแนวรับ Valuation ต่ำ</p>
+              <div class="text-[10px] text-indigo-700 font-medium">RSI: 48 (พักฐานสะสม)</div>
+            </div>
+
+            <!-- Fixed Income -->
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <strong class="text-emerald-950 font-bold truncate">ตราสารหนี้</strong>
+                <span class="text-[10px] font-bold text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">Buy</span>
+              </div>
+              <p class="text-[11px] text-slate-600">รับดอกเบี้ย Yield พีค</p>
+              <div class="text-[10px] text-emerald-700 font-medium">Yield: 3.2% - 3.8%</div>
+            </div>
+
+            <!-- Gold -->
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <strong class="text-amber-950 font-bold truncate">ทองคำ (Gold)</strong>
+                <span class="text-[10px] font-bold text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">Strong Buy</span>
+              </div>
+              <p class="text-[11px] text-slate-600">All-Time High / กันเงินเฟ้อ</p>
+              <div class="text-[10px] text-amber-700 font-medium">Safe-Haven Demand</div>
+            </div>
+
+            <!-- Money Market -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1 col-span-2 sm:col-span-1">
+              <div class="flex items-center justify-between">
+                <strong class="text-slate-800 font-bold truncate">ตลาดเงิน</strong>
+                <span class="text-[10px] font-bold text-slate-600 bg-slate-200 px-1.5 py-0.5 rounded">Neutral</span>
+              </div>
+              <p class="text-[11px] text-slate-600">สภาพคล่องไร้ความเสี่ยง</p>
+              <div class="text-[10px] text-slate-500 font-medium">ความเสี่ยงต่ำระดับ 1</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 4 Tactical Market Scenarios (Clickable Strategy Cards) -->
+        <div>
+          <span class="text-xs font-semibold text-slate-700 mb-2 block">
+            <i class="fa-solid fa-layer-group text-amber-500 mr-1"></i> เลือกแผนกลยุทธ์ตามสภาวะตลาด (Tactical Presets):
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            
+            <!-- Strategy 1: Bullish Global Growth -->
+            <div onclick="applyTacticalPlan('bull_growth')" class="tactical-card cursor-pointer border-2 border-blue-500 bg-blue-50/40 hover:bg-blue-50 p-3.5 rounded-2xl transition space-y-2 relative group shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-blue-900 flex items-center">
+                  <span class="text-base mr-1.5">🚀</span> หุ้นโลกเติบโตสูง (Tech Boom)
+                </span>
+                <span class="text-[10px] bg-blue-600 text-white font-bold px-2 py-0.5 rounded-full">แนะนำ</span>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                เน้นหุ้นต่างประเทศ 60% รับกระแส AI & Megatrend + หุ้นไทย 15% และทองคำ 10%
+              </p>
+              <div class="flex items-center justify-between pt-1 border-t border-blue-200/60 text-[11px]">
+                <span class="text-blue-800 font-semibold">คาดการณ์: ~8.3% / ปี</span>
+                <span class="text-blue-600 font-bold group-hover:underline">เลือกแผนนี้ &rarr;</span>
+              </div>
+            </div>
+
+            <!-- Strategy 2: Inflation & Geopolitical Hedge -->
+            <div onclick="applyTacticalPlan('gold_inflation')" class="tactical-card cursor-pointer border border-slate-200 hover:border-amber-400 bg-white hover:bg-amber-50/40 p-3.5 rounded-2xl transition space-y-2 group shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800 flex items-center">
+                  <span class="text-base mr-1.5">🥇</span> ป้องกันเงินเฟ้อ & สงคราม
+                </span>
+                <span class="text-[10px] bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded-full">Safe-Haven</span>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                เพิ่มสัดส่วนทองคำ 25% + ตราสารหนี้ 40% เพื่อรับมือความผันผวนของตลาดโลก
+              </p>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
+                <span class="text-amber-800 font-semibold">คาดการณ์: ~5.8% / ปี</span>
+                <span class="text-amber-600 font-bold group-hover:underline">เลือกแผนนี้ &rarr;</span>
+              </div>
+            </div>
+
+            <!-- Strategy 3: Dividend & Value Rotation -->
+            <div onclick="applyTacticalPlan('value_dividend')" class="tactical-card cursor-pointer border border-slate-200 hover:border-indigo-400 bg-white hover:bg-indigo-50/40 p-3.5 rounded-2xl transition space-y-2 group shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800 flex items-center">
+                  <span class="text-base mr-1.5">🇹🇭</span> ดอกเบี้ยสูง & หุ้นไทยปันผล
+                </span>
+                <span class="text-[10px] bg-indigo-100 text-indigo-800 font-semibold px-2 py-0.5 rounded-full">Value</span>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                เน้นตราสารหนี้ 40% + หุ้นไทย 30% ที่จ่ายปันผลสม่ำเสมอ + หุ้นโลก 20%
+              </p>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
+                <span class="text-indigo-800 font-semibold">คาดการณ์: ~6.2% / ปี</span>
+                <span class="text-indigo-600 font-bold group-hover:underline">เลือกแผนนี้ &rarr;</span>
+              </div>
+            </div>
+
+            <!-- Strategy 4: Defensive & Recession Guard -->
+            <div onclick="applyTacticalPlan('defensive_bear')" class="tactical-card cursor-pointer border border-slate-200 hover:border-emerald-400 bg-white hover:bg-emerald-50/40 p-3.5 rounded-2xl transition space-y-2 group shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800 flex items-center">
+                  <span class="text-base mr-1.5">🛡️</span> ตลาดผันผวน / หลบภัย
+                </span>
+                <span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full">Defensive</span>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                ตราสารหนี้ 60% + ตลาดเงิน 20% + ทองคำ 10% เน้นรักษาเงินต้นสูงสุด
+              </p>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
+                <span class="text-emerald-800 font-semibold">คาดการณ์: ~3.7% / ปี</span>
+                <span class="text-emerald-600 font-bold group-hover:underline">เลือกแผนนี้ &rarr;</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Preset Plan Buttons (Standard Lifecycle) -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span class="text-xs font-semibold text-slate-500 mr-1"><i class="fa-solid fa-tags"></i> แผนตามช่วงอายุ:</span>
+        <button onclick="applyPresetPlan('recommended')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition">
+          ⭐ แนะนำตามอายุคุณ
+        </button>
+        <button onclick="applyPresetPlan('aggressive')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-amber-400 hover:bg-amber-50 text-slate-700 transition">
+          🔥 สายเติบโต (หุ้น 80%)
+        </button>
+        <button onclick="applyPresetPlan('balanced')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-blue-400 hover:bg-blue-50 text-slate-700 transition">
+          ⚖️ สายสมดุล (หุ้น 50% หนี้ 40% ทอง 10%)
+        </button>
+        <button onclick="applyPresetPlan('conservative')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 text-slate-700 transition">
+          🛡️ สายปลอดภัย (ตราสารหนี้ 80%)
+        </button>
+      </div>
+
+      <!-- DIY Allocation Sliders & Doughnut Chart Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        
+        <!-- Left: Sliders Form (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-6 card-shadow border border-slate-100 space-y-4 sm:space-y-5">
+          
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base sm:text-lg">ปรับสัดส่วนกองทุน กบข. (DIY)</h3>
+              <p class="text-xs text-slate-500">ผลรวมต้องเท่ากับ 100% พอดี</p>
+            </div>
+            <!-- Allocation Total Badge -->
+            <div id="allocation-total-badge" class="px-3 py-1 rounded-xl font-bold text-xs sm:text-sm bg-emerald-100 text-emerald-800 border border-emerald-300">
+              รวม: <span id="total-allocation-display">100</span> %
+            </div>
+          </div>
+
+          <!-- Asset 1: หุ้นต่างประเทศ (GLOBAL_EQUITY) -->
+          <div class="space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <div class="flex justify-between items-center text-xs sm:text-sm">
+              <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 rounded-full bg-blue-600 flex-shrink-0"></span>
+                <span class="font-semibold text-slate-800">1. แผนหุ้นต่างประเทศ (Global Equity)</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <input type="number" id="num-global-equity" min="0" max="100" value="45" class="w-14 text-center font-bold bg-white border border-slate-300 rounded px-1 py-0.5 text-xs sm:text-sm" onchange="syncSliderWithInput('global-equity')">
+                <span class="font-bold text-slate-700">%</span>
+              </div>
+            </div>
+            <input type="range" id="slider-global-equity" min="0" max="100" step="5" value="45" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="handleDiyAllocationChange('global-equity')">
+          </div>
+
+          <!-- Asset 2: หุ้นไทย (TH_EQUITY) -->
+          <div class="space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <div class="flex justify-between items-center text-xs sm:text-sm">
+              <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 rounded-full bg-indigo-500 flex-shrink-0"></span>
+                <span class="font-semibold text-slate-800">2. แผนหุ้นไทย (Thai Equity)</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <input type="number" id="num-th-equity" min="0" max="100" value="20" class="w-14 text-center font-bold bg-white border border-slate-300 rounded px-1 py-0.5 text-xs sm:text-sm" onchange="syncSliderWithInput('th-equity')">
+                <span class="font-bold text-slate-700">%</span>
+              </div>
+            </div>
+            <input type="range" id="slider-th-equity" min="0" max="100" step="5" value="20" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="handleDiyAllocationChange('th-equity')">
+          </div>
+
+          <!-- Asset 3: ตราสารหนี้ (FIXED_INCOME) -->
+          <div class="space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <div class="flex justify-between items-center text-xs sm:text-sm">
+              <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                <span class="font-semibold text-slate-800">3. แผนตราสารหนี้ (Fixed Income)</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <input type="number" id="num-fixed-income" min="0" max="100" value="25" class="w-14 text-center font-bold bg-white border border-slate-300 rounded px-1 py-0.5 text-xs sm:text-sm" onchange="syncSliderWithInput('fixed-income')">
+                <span class="font-bold text-slate-700">%</span>
+              </div>
+            </div>
+            <input type="range" id="slider-fixed-income" min="0" max="100" step="5" value="25" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="handleDiyAllocationChange('fixed-income')">
+          </div>
+
+          <!-- Asset 4: ทองคำ (GOLD) -->
+          <div class="space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <div class="flex justify-between items-center text-xs sm:text-sm">
+              <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 rounded-full bg-amber-400 flex-shrink-0"></span>
+                <span class="font-semibold text-slate-800">4. แผนทองคำ (Gold)</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <input type="number" id="num-gold" min="0" max="100" value="10" class="w-14 text-center font-bold bg-white border border-slate-300 rounded px-1 py-0.5 text-xs sm:text-sm" onchange="syncSliderWithInput('gold')">
+                <span class="font-bold text-slate-700">%</span>
+              </div>
+            </div>
+            <input type="range" id="slider-gold" min="0" max="100" step="5" value="10" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="handleDiyAllocationChange('gold')">
+          </div>
+
+          <!-- Asset 5: ตลาดเงิน (MONEY_MARKET) -->
+          <div class="space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <div class="flex justify-between items-center text-xs sm:text-sm">
+              <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 rounded-full bg-slate-400 flex-shrink-0"></span>
+                <span class="font-semibold text-slate-800">5. แผนตลาดเงิน (Money Market)</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <input type="number" id="num-money-market" min="0" max="100" value="0" class="w-14 text-center font-bold bg-white border border-slate-300 rounded px-1 py-0.5 text-xs sm:text-sm" onchange="syncSliderWithInput('money-market')">
+                <span class="font-bold text-slate-700">%</span>
+              </div>
+            </div>
+            <input type="range" id="slider-money-market" min="0" max="100" step="5" value="0" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="handleDiyAllocationChange('money-market')">
+          </div>
+
+          <!-- Action Buttons Bar -->
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-slate-100">
+            <button onclick="copyDiyPlanToClipboard()" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-3 rounded-xl shadow transition flex items-center justify-center space-x-2 text-xs sm:text-sm">
+              <i class="fa-regular fa-copy"></i>
+              <span>คัดลอกสัดส่วนไปใส่ใน My GPF</span>
+            </button>
+            <button onclick="saveDiyPlanToSupabase()" class="flex-1 theme-btn-primary text-white font-bold py-2.5 px-3 rounded-xl shadow transition flex items-center justify-center space-x-2 text-xs sm:text-sm">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>บันทึกแผนในระบบ</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Right: Donut Chart & Risk Analysis (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-6 card-shadow border border-slate-100 flex flex-col justify-between space-y-4">
+          
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-slate-900 text-base sm:text-lg">สัดส่วนสินทรัพย์ & โมเมนตัม</h3>
+              <div class="flex items-center space-x-1 bg-slate-100 p-0.5 rounded-lg text-[10px] font-semibold text-slate-600">
+                <button type="button" onclick="toggleDiyChartView('donut')" id="btn-chart-view-donut" class="px-2 py-1 rounded-md bg-white text-slate-900 shadow-xs">โดนัท</button>
+                <button type="button" onclick="toggleDiyChartView('bar')" id="btn-chart-view-bar" class="px-2 py-1 rounded-md hover:text-slate-900">เทคนิคอล</button>
+              </div>
+            </div>
+            
+            <!-- Donut Chart Container -->
+            <div id="diy-chart-donut-container" class="relative h-48 sm:h-56 w-full flex items-center justify-center">
+              <canvas id="diyAllocationChart"></canvas>
+            </div>
+
+            <!-- Tactical Momentum Chart Container (Hidden by default) -->
+            <div id="diy-chart-bar-container" class="relative h-48 sm:h-56 w-full hidden">
+              <canvas id="diyMomentumChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Metrics Box: Expected Return & Risk Level -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-blue-50 border border-blue-200/60 p-3 rounded-xl text-center">
+              <span class="text-[11px] text-blue-700 block font-medium">ผลตอบแทนเฉลี่ยคาดการณ์</span>
+              <span class="text-xl sm:text-2xl font-extrabold text-blue-950" id="diy-expected-return">7.20 %</span>
+              <span class="text-[10px] text-slate-500">ต่อปี (CAGR)</span>
+            </div>
+            <div class="bg-amber-50 border border-amber-200/60 p-3 rounded-xl text-center">
+              <span class="text-[11px] text-amber-800 block font-medium">ระดับความเสี่ยงพอร์ต</span>
+              <span class="text-base sm:text-lg font-extrabold text-amber-900 truncate" id="diy-risk-level">ปานกลางค่อนข้างสูง</span>
+              <span class="text-[10px] text-slate-500">ระดับ 5-6 (จาก 8)</span>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Guide for My GPF app -->
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs text-slate-600 space-y-1">
+            <strong class="text-slate-800 flex items-center space-x-1">
+              <i class="fa-solid fa-mobile-screen-button text-blue-600"></i>
+              <span>วิธีเปลี่ยนแผนในแอป My GPF:</span>
+            </strong>
+            <p class="text-[11px] text-slate-500">
+              เปิดแอป <strong>My GPF</strong> &gt; <strong>แผนการลงทุน</strong> &gt; <strong>เปลี่ยนแผนการลงทุน</strong> &gt; เลือก <strong>กำหนดสัดส่วนด้วยตนเอง (DIY)</strong> แล้วกรอกค่าตามด้านบน
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 📈 TAB 4: ประวัติและการเติบโต (Portfolio Tracker & Growth History) -->
+    <!-- ===================================================================== -->
+    <section id="tab-tracker" class="space-y-4 sm:space-y-6 hidden">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+        
+        <!-- Left: Form to record Monthly Snapshot -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 card-shadow border border-slate-100 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="font-bold text-slate-900 text-base sm:text-lg flex items-center space-x-2">
+              <i class="fa-solid fa-plus-circle text-blue-600"></i>
+              <span>บันทึกยอดเงิน กบข. ประจำเดือน</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">ดูยอดสุทธิจากแอป My GPF แล้วนำมาบันทึกเพื่อบันทึกประวัติ</p>
+          </div>
+
+          <form id="snapshot-form" onsubmit="handleSaveSnapshot(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่บันทึกยอด</label>
+              <input type="date" id="snap-date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-600">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ยอดเงิน กบข. รวม (บาท)</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-bold">฿</span>
+                <input type="number" id="snap-value" step="0.01" min="0" required placeholder="450000.00" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-blue-600">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full theme-btn-primary text-white font-bold py-2.5 rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm">
+              <i class="fa-solid fa-check"></i>
+              <span>บันทึกยอดเงิน (Save)</span>
+            </button>
+          </form>
+
+          <!-- Fast Summary -->
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs space-y-1">
+            <div class="flex justify-between text-slate-600">
+              <span>บันทึกแล้วทั้งหมด:</span>
+              <strong id="tracker-count" class="text-slate-800">0 รายการ</strong>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>การเติบโตเดือนล่าสุด:</span>
+              <strong id="tracker-growth" class="text-emerald-600">+0.00%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Line Chart (Actual Growth vs Goal Line) -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 card-shadow border border-slate-100 lg:col-span-2 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base sm:text-lg">เส้นทางการเติบโตของพอร์ตจริง</h3>
+              <p class="text-xs text-slate-500">กราฟแสดงมูลค่าจริงที่บันทึกไว้ในระบบ</p>
+            </div>
+            <button onclick="loadUserSnapshots()" class="text-xs text-blue-600 hover:underline flex items-center space-x-1">
+              <i class="fa-solid fa-arrows-rotate"></i>
+              <span>รีเฟรช</span>
+            </button>
+          </div>
+
+          <div class="relative h-60 sm:h-72 w-full">
+            <canvas id="trackerChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Historical Table -->
+      <div class="bg-white rounded-2xl p-4 sm:p-6 card-shadow border border-slate-100 space-y-3">
+        <h3 class="font-bold text-slate-900 text-sm sm:text-base">รายการประวัติยอดเงิน กบข. ย้อนหลัง</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-500 uppercase border-y border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3 sm:px-4 font-semibold">วันที่</th>
+                <th class="py-2.5 px-3 sm:px-4 font-semibold">มูลค่ารวม (บาท)</th>
+                <th class="py-2.5 px-3 sm:px-4 font-semibold">สถานะ</th>
+                <th class="py-2.5 px-3 sm:px-4 font-semibold text-right">ลบ</th>
+              </tr>
+            </thead>
+            <tbody id="snapshots-table-body" class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td colspan="4" class="text-center py-6 text-slate-400">ยังไม่มีข้อมูลบันทึกประวัติ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ⚙️ TAB 5: ตั้งค่าข้อมูลส่วนตัว (Profile & Goals Settings) -->
+    <!-- ===================================================================== -->
+    <section id="tab-settings" class="space-y-4 sm:space-y-6 hidden">
+      
+      <div class="max-w-3xl mx-auto bg-white rounded-2xl p-4 sm:p-8 card-shadow border border-slate-100 space-y-5">
+        
+        <div class="border-b border-slate-100 pb-3 sm:pb-4 flex items-center justify-between">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center space-x-2">
+              <i class="fa-solid fa-id-card text-blue-600"></i>
+              <span>ข้อมูลส่วนตัวและการรับราชการ</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">ใช้คำนวณอายุราชการและวางแผนเกษียณ</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold theme-accent-badge">
+            BCLC23 Engine
+          </span>
+        </div>
+
+        <form id="profile-form" onsubmit="handleSaveProfile(event)" class="space-y-4">
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ - นามสกุล</label>
+              <input type="text" id="prof-full-name" placeholder="นายสมชาย ข้าราชการไทย" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-600">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">วัน/เดือน/ปี เกิด</label>
+              <input type="date" id="prof-birth-date" value="1994-01-15" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-600">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">วันเริ่มรับราชการ</label>
+              <input type="date" id="prof-gov-date" value="2018-05-01" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-600">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">เงินเดือนปัจจุบัน (บาท)</label>
+              <input type="number" id="prof-salary" step="100" value="35000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-blue-600">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">คาดการณ์เงินเดือนขึ้นต่อปี (%)</label>
+              <input type="number" id="prof-growth-rate" step="0.1" value="3.0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-600">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">เป้าหมายเงิน กบข. เมื่อเกษียณ (บาท)</label>
+              <input type="number" id="prof-goal" step="100000" value="5000000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-purple-700 focus:outline-none focus:border-blue-600">
+            </div>
+          </div>
+
+          <!-- Color Theme Selector in Settings -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+            <label class="block text-xs font-bold text-slate-800">เลือกธีมโทนสีแอปพลิเคชัน</label>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <button type="button" onclick="setTheme('navy')" class="p-2.5 rounded-xl border text-xs font-medium flex items-center space-x-2 bg-white hover:bg-slate-100">
+                <span class="w-3.5 h-3.5 rounded-full bg-blue-900"></span>
+                <span>กรมท่า-ทอง</span>
+              </button>
+              <button type="button" onclick="setTheme('green')" class="p-2.5 rounded-xl border text-xs font-medium flex items-center space-x-2 bg-white hover:bg-slate-100">
+                <span class="w-3.5 h-3.5 rounded-full bg-emerald-500"></span>
+                <span>เขียว-ขาว</span>
+              </button>
+              <button type="button" onclick="setTheme('orange')" class="p-2.5 rounded-xl border text-xs font-medium flex items-center space-x-2 bg-white hover:bg-slate-100">
+                <span class="w-3.5 h-3.5 rounded-full bg-orange-500"></span>
+                <span>ส้ม-ขาว</span>
+              </button>
+              <button type="button" onclick="setTheme('purple')" class="p-2.5 rounded-xl border text-xs font-medium flex items-center space-x-2 bg-white hover:bg-slate-100">
+                <span class="w-3.5 h-3.5 rounded-full bg-purple-500"></span>
+                <span>ม่วง-ขาว</span>
+              </button>
+              <button type="button" onclick="setTheme('pink')" class="p-2.5 rounded-xl border text-xs font-medium flex items-center space-x-2 bg-white hover:bg-slate-100">
+                <span class="w-3.5 h-3.5 rounded-full bg-pink-500"></span>
+                <span>ชมพู-ขาว</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-3">
+            <button type="button" onclick="loadUserProfile()" class="px-4 py-2 border border-slate-300 text-slate-700 rounded-xl text-xs sm:text-sm font-medium hover:bg-slate-50">
+              ยกเลิก / โหลดใหม่
+            </button>
+            <button type="submit" class="theme-btn-primary text-white font-bold px-6 py-2.5 rounded-xl shadow transition text-xs sm:text-sm flex items-center justify-center space-x-2">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>บันทึกข้อมูล</span>
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 📱 Bottom Mobile Navigation Bar (Fixed 5 Tabs) -->
+  <!-- ========================================================================= -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-2xl py-1.5 px-1 flex justify-around items-center">
+    <button onclick="switchTab('dashboard')" id="mobile-tab-dashboard" class="mobile-tab-btn flex flex-col items-center justify-center text-blue-600 flex-1 py-1">
+      <i class="fa-solid fa-chart-line text-base"></i>
+      <span class="text-[9px] font-medium mt-0.5">ภาพรวม</span>
+    </button>
+    <button onclick="switchTab('plans')" id="mobile-tab-plans" class="mobile-tab-btn flex flex-col items-center justify-center text-slate-500 flex-1 py-1">
+      <i class="fa-solid fa-book-open-reader text-base"></i>
+      <span class="text-[9px] font-medium mt-0.5">14 แผน</span>
+    </button>
+    <button onclick="switchTab('diy')" id="mobile-tab-diy" class="mobile-tab-btn flex flex-col items-center justify-center text-slate-500 flex-1 py-1">
+      <i class="fa-solid fa-sliders text-base"></i>
+      <span class="text-[9px] font-medium mt-0.5">จัดพอร์ต DIY</span>
+    </button>
+    <button onclick="switchTab('tracker')" id="mobile-tab-tracker" class="mobile-tab-btn flex flex-col items-center justify-center text-slate-500 flex-1 py-1">
+      <i class="fa-solid fa-clock-rotate-left text-base"></i>
+      <span class="text-[9px] font-medium mt-0.5">ประวัติ</span>
+    </button>
+    <button onclick="switchTab('settings')" id="mobile-tab-settings" class="mobile-tab-btn flex flex-col items-center justify-center text-slate-500 flex-1 py-1">
+      <i class="fa-solid fa-user-gear text-base"></i>
+      <span class="text-[9px] font-medium mt-0.5">ตั้งค่า</span>
+    </button>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 🔻 Footer -->
+  <!-- ========================================================================= -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center space-x-2 text-white">
+          <i class="fa-solid fa-chart-pie text-amber-400 text-lg"></i>
+          <span class="font-bold text-sm">กบข. Smart Advisory & Portfolio Planner</span>
+          <span class="text-amber-400 font-semibold text-xs ml-2">โดย BCLC23</span>
+        </div>
+        <p class="text-center sm:text-right text-xs">
+          พัฒนาโดย <strong>BCLC23</strong> | รองรับข้อมูลครบทั้ง 14 แผนการลงทุน กบข.
+        </p>
+      </div>
+      <p class="text-slate-500 text-center text-[11px] border-t border-slate-800 pt-3">
+        หมายเหตุ: ผลลัพธ์จากการจำลองเป็นการคำนวณทางคณิตศาสตร์จากสมมติฐาน ผลตอบแทนในอดีตมิได้เป็นสิ่งยืนยันถึงผลตอบแทนในอนาคต
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- 🔑 Modal: Supabase Connection Configuration -->
+  <!-- ========================================================================= -->
+  <div id="config-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-5 sm:p-8 max-w-lg w-full card-shadow space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-database"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base sm:text-lg">ตั้งค่าการเชื่อมต่อ Supabase</h3>
+        </div>
+        <button onclick="closeConfigModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <p class="text-xs text-slate-600">
+        ใส่ <strong>Project URL</strong> และ <strong>Publishable / Anon Key</strong> ที่ได้จาก Supabase Dashboard
+      </p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">SUPABASE_URL</label>
+          <input type="text" id="input-supabase-url" placeholder="https://pizemdhxnoajodatssrm.supabase.co" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-blue-600">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">SUPABASE_ANON_KEY / PUBLISHABLE_KEY</label>
+          <textarea id="input-supabase-key" rows="3" placeholder="sb_publishable_... หรือ eyJhbGci..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-blue-600"></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end space-x-2 pt-2">
+        <button onclick="closeConfigModal()" class="px-4 py-2 border border-slate-200 text-slate-600 rounded-xl text-xs font-medium hover:bg-slate-50">ปิด</button>
+        <button onclick="saveSupabaseConfig()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2 rounded-xl text-xs shadow transition">บันทึกการเชื่อมต่อ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 🔐 Modal: Auth (Login & Register) -->
+  <!-- ========================================================================= -->
+  <div id="auth-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-5 sm:p-8 max-w-md w-full card-shadow space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h3 id="auth-modal-title" class="font-bold text-slate-900 text-base sm:text-lg">เข้าสู่ระบบ (Sign In)</h3>
+        </div>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">อีเมล (Email)</label>
+          <input type="email" id="auth-email" required placeholder="user@example.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-600">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">รหัสผ่าน (Password)</label>
+          <input type="password" id="auth-password" required minlength="6" placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-600">
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl shadow transition text-sm mt-2">
+          เข้าสู่ระบบ
+        </button>
+      </form>
+
+      <div class="text-center text-xs text-slate-500 border-t border-slate-100 pt-3">
+        <span id="auth-toggle-prompt">ยังไม่มีบัญชีใช่หรือไม่?</span>
+        <button onclick="toggleAuthMode()" id="auth-toggle-btn" class="text-blue-600 font-bold hover:underline ml-1">สมัครสมาชิกใหม่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 📜 Core Application Logic & Calculations -->
+  <!-- ========================================================================= -->
+  <script>
+    // =========================================================================
+    // 📚 14 GPF Investment Plans Comprehensive Database
+    // =========================================================================
+    const GPF_PLANS_DATABASE = [
+      {
+        id: 1,
+        code: 'LIFE_PATH',
+        name: '1. แผนสมดุลตามอายุ',
+        category: 'lifecycle',
+        riskLevel: 5,
+        riskText: 'ปานกลางค่อนข้างสูง (ทยอยลดความเสี่ยงตามอายุ)',
+        expectedReturn: 6.5,
+        assetAllocation: 'หุ้นโลก + หุ้นไทย 65% (อายุ <45 ปี) -> ลดลงเหลือ 35% (45-50 ปี) -> 15% (>50 ปี)',
+        description: 'ปรับลดสัดส่วนหุ้นลงอัตโนมัติตามอายุที่เพิ่มขึ้น เพื่อลดความผันผวนเมื่อใกล้ถึงวัยเกษียณ',
+        fundamentalAnalysis: 'สร้างการเติบโตเต็มที่ในวัยเริ่มทำงาน และล็อกผลประโยชน์สะสมเมื่อใกล้เกษียณ สอดคล้องกับหลัก Life-Cycle Asset Allocation',
+        technicalSignal: 'Bullish (เน้นสัดส่วนหุ้นโลกเพื่อ Growth)',
+        technicalScore: 88,
+        fundamentalScore: 92,
+        badge: 'ยอดนิยมสำหรับสมาชิก',
+        suitableFor: 'สมาชิกทุกวัยที่ไม่ต้องการปรับแผนด้วยตนเองบ่อยๆ'
+      },
+      {
+        id: 2,
+        code: 'TARGET_2569',
+        name: '2. แผนเกษียณสบายใจ 2569',
+        category: 'lifecycle',
+        riskLevel: 2,
+        riskText: 'ต่ำถึงปานกลางค่อนข้างต่ำ (ระดับ 2)',
+        expectedReturn: 3.2,
+        assetAllocation: 'เงินฝากและตราสารหนี้ระยะสั้น 70%, ตราสารหนี้ทั่วไป 20%, หุ้น 10%',
+        description: 'ออกแบบพิเศษสำหรับสมาชิกที่จะเกษียณอายุในปี พ.ศ. 2569 เน้นรักษาเงินต้นและความมั่นคงสูงสุด',
+        fundamentalAnalysis: 'ป้องกันความเสี่ยงสภาวะตลาดตกต่ำฉับพลัน (Sequence of Returns Risk) ก่อนถึงวันถอนเงินบำเหน็จบำนาญ',
+        technicalSignal: 'Low Volatility / Capital Preservation',
+        technicalScore: 70,
+        fundamentalScore: 95,
+        badge: 'สำหรับผู้เกษียณปี 69',
+        suitableFor: 'สมาชิกที่มีกำหนดเกษียณอายุราชการในปี 2569'
+      },
+      {
+        id: 3,
+        code: 'MONEY_MARKET_SHORT',
+        name: '3. แผนเงินฝากและตราสารหนี้ระยะสั้น',
+        category: 'fixed_income',
+        riskLevel: 1,
+        riskText: 'ต่ำสุด (ระดับ 1)',
+        expectedReturn: 2.1,
+        assetAllocation: 'เงินฝากธนาคาร ตั๋วเงินคลัง พันธบัตรระยะสั้นอายุไม่เกิน 1 ปี (100%)',
+        description: 'เน้นความมั่นคงของเงินต้นสูงสุด มีสภาพคล่องสูง ไม่มีความเสี่ยงเรื่องราคาตราสารหนี้ผันผวน',
+        fundamentalAnalysis: 'ผลตอบแทนอิงอัตราดอกเบี้ยนโยบายระยะสั้น เหมาะสำหรับเป็น Safe Haven ในยามวิกฤต',
+        technicalSignal: 'Cash Parking / Zero Risk',
+        technicalScore: 50,
+        fundamentalScore: 80,
+        badge: 'ความเสี่ยงต่ำสุด',
+        suitableFor: 'ผู้ที่ต้องการพักเงินชั่วคราว หรือรับความเสี่ยงการขาดทุนไม่ได้เลย'
+      },
+      {
+        id: 4,
+        code: 'FIXED_INCOME_TH',
+        name: '4. แผนตราสารหนี้',
+        category: 'fixed_income',
+        riskLevel: 3,
+        riskText: 'ปานกลางค่อนข้างต่ำ (ระดับ 3)',
+        expectedReturn: 3.5,
+        assetAllocation: 'พันธบัตรรัฐบาลไทยและหุ้นกู้เอกชนระดับ Investment Grade (100%)',
+        description: 'ลงทุนในตราสารหนี้ภาครัฐและเอกชนไทย สร้างผลตอบแทนสม่ำเสมอจากดอกเบี้ยรับ',
+        fundamentalAnalysis: 'ได้รับประโยชน์เมื่อแนวโน้มอัตราดอกเบี้ยนโยบายเริ่มคงที่หรือมีโอกาสปรับลดลง',
+        technicalSignal: 'Buy on Dip / Yield Attraction (3.2-3.8%)',
+        technicalScore: 78,
+        fundamentalScore: 86,
+        badge: 'สร้างกระแสเงินสด',
+        suitableFor: 'สมาชิกที่ต้องการผลตอบแทนชนะเงินฝาก และรับความผันผวนได้เล็กน้อย'
+      },
+      {
+        id: 5,
+        code: 'VAYUPAK',
+        name: '5. แผนกองทุนรวมวายุภักษ์',
+        category: 'equity',
+        riskLevel: 4,
+        riskText: 'ปานกลาง (ระดับ 4)',
+        expectedReturn: 5.4,
+        assetAllocation: 'หน่วยลงทุนกองทุนรวมวายุภักษ์หนึ่ง (หุ้นไทยชั้นนำ + พันธบัตร)',
+        description: 'ลงทุนในกองทุนรวมวายุภักษ์ มีกลไกคุ้มครองผลตอบแทนขั้นต่ำและจ่ายเงินปันผลสม่ำเสมอ',
+        fundamentalAnalysis: 'มีกลไกคุ้มครองผลตอบแทนขั้นต่ำ (ประมาณ 3.0-9.0% ต่อปี) จัดเป็น Hybrid Asset ที่ช่วยลดความเสี่ยงหุ้นไทย',
+        technicalSignal: 'Accumulate / High Dividend Support',
+        technicalScore: 80,
+        fundamentalScore: 91,
+        badge: 'มีกลไกคุ้มครองขั้นต่ำ',
+        suitableFor: 'สมาชิกที่ต้องการลงทุนหุ้นไทยแต่ต้องการความปลอดภัยของผลตอบแทนขั้นต่ำ'
+      },
+      {
+        id: 6,
+        code: 'GLOBAL_FIXED_INCOME',
+        name: '6. แผนตราสารหนี้ต่างประเทศ',
+        category: 'fixed_income',
+        riskLevel: 4,
+        riskText: 'ปานกลาง (ระดับ 4)',
+        expectedReturn: 4.8,
+        assetAllocation: 'พันธบัตรรัฐบาลและหุ้นกู้คุณภาพสูงทั่วโลก (US Treasuries, Global Aggregates) 100%',
+        description: 'ลงทุนในพันธบัตรและตราสารหนี้ชั้นนำทั่วโลก พร้อมป้องกันความเสี่ยงอัตราแลกเปลี่ยน (Hedging)',
+        fundamentalAnalysis: 'รับประโยชน์จากวัฏจักรการปรับลดอัตราดอกเบี้ยของธนาคารกลางสหรัฐฯ (Fed) และยุโรป (ECB)',
+        technicalSignal: 'Bullish Reversal / Capital Gain Potential',
+        technicalScore: 82,
+        fundamentalScore: 88,
+        badge: 'รับดอกเบี้ยโลกขาลง',
+        suitableFor: 'สมาชิกที่ต้องการกระจายความเสี่ยงตราสารหนี้ไปสู่ตลาดโลก'
+      },
+      {
+        id: 7,
+        code: 'GOLD',
+        name: '7. แผนทองคำ',
+        category: 'alternative',
+        riskLevel: 7,
+        riskText: 'สูง (ระดับ 7)',
+        expectedReturn: 7.2,
+        assetAllocation: 'ทองคำแท่งและกองทุนทองคำโลก (SPDR Gold Trust) 100%',
+        description: 'ลงทุนในทองคำเพื่อป้องกันความเสี่ยงจากเงินเฟ้อ ความขัดแย้งภูมิรัฐศาสตร์ และวิกฤตเศรษฐกิจ',
+        fundamentalAnalysis: 'ธนาคารกลางทั่วโลกเพิ่มการสำรองทองคำต่อเนื่อง ความต้องการถือ Safe Haven สูงท่ามกลางหนี้สาธารณะโลกที่พุ่งสูง',
+        technicalSignal: 'Strong Bullish / All-Time High Momentum',
+        technicalScore: 94,
+        fundamentalScore: 89,
+        badge: 'สินทรัพย์ปลอดภัย',
+        suitableFor: 'สมาชิกที่ต้องการป้องกันความเสี่ยงเงินเฟ้อและวิกฤตเศรษฐกิจโลก'
+      },
+      {
+        id: 8,
+        code: 'AGGRESSIVE_35',
+        name: '8. แผนเชิงรุก 35',
+        category: 'lifecycle',
+        riskLevel: 4,
+        riskText: 'ปานกลางค่อนข้างต่ำ (ระดับ 4)',
+        expectedReturn: 5.1,
+        assetAllocation: 'ตราสารทุน (หุ้นไทยและหุ้นโลก) รวมไม่เกิน 35% + ตราสารหนี้ 65%',
+        description: 'ผสมผสานระหว่างหุ้น 35% เพื่อสร้างการเติบโต และตราสารหนี้ 65% เพื่อจำกัดความเสี่ยงขาลง',
+        fundamentalAnalysis: 'สร้างสมดุลที่ดีระหว่างผลตอบแทนที่สูงกว่าเงินเฟ้อกับการรักษาความผันผวนของพอร์ตให้อยู่ในเกณฑ์ต่ำ',
+        technicalSignal: 'Moderate Bullish',
+        technicalScore: 77,
+        fundamentalScore: 85,
+        badge: 'สายสมดุลความเสี่ยงต่ำ',
+        suitableFor: 'สมาชิกวัย 45-55 ปี หรือผู้ที่ต้องการความผันผวนต่ำแต่ยังอยากได้ผลตอบแทนจากหุ้น'
+      },
+      {
+        id: 9,
+        code: 'GENERAL_CORE',
+        name: '9. แผนลงทุนพื้นฐานทั่วไป (แผนหลัก)',
+        category: 'lifecycle',
+        riskLevel: 4,
+        riskText: 'ปานกลาง (ระดับ 4)',
+        expectedReturn: 4.5,
+        assetAllocation: 'ตราสารหนี้ไทย 60-65%, หุ้นไทย 10-15%, หุ้นโลก 10-15%, อสังหาฯและทองคำ 10%',
+        description: 'แผนมาตรฐานตามกฎหมาย กบข. กระจายลงทุนหลากหลายสินทรัพย์เพื่อสร้างผลตอบแทนสม่ำเสมอระยะยาว',
+        fundamentalAnalysis: 'พอร์ตแบบดั้งเดิมเน้นความมั่นคงของกองทุน มีผลตอบแทนเฉลี่ยสม่ำเสมอในระยะยาว',
+        technicalSignal: 'Neutral / Stable',
+        technicalScore: 72,
+        fundamentalScore: 84,
+        badge: 'แผนมาตรฐาน กบข.',
+        suitableFor: 'สมาชิกที่ไม่ได้เลือกเปลี่ยนแผนการลงทุน'
+      },
+      {
+        id: 10,
+        code: 'SHARIAH',
+        name: '10. แผนการลงทุนตามหลักซะรีอะฮ์',
+        category: 'special',
+        riskLevel: 5,
+        riskText: 'ปานกลางค่อนข้างสูง (ระดับ 5)',
+        expectedReturn: 5.8,
+        assetAllocation: 'หุ้นที่ผ่านเกณฑ์ศาสนาอิสลาม, Sukuk (พันธบัตรอิสลาม), สินทรัพย์ทางเลือกฮาลาล',
+        description: 'ลงทุนในสินทรัพย์ที่ถูกต้องตามหลักศาสนาอิสลาม ไม่เกี่ยวข้องกับดอกเบี้ย สุรา การพนัน หรือธุรกิจต้องห้าม',
+        fundamentalAnalysis: 'คัดเลือกหุ้นที่มีปัจจัยพื้นฐานดี หนี้สินต่ำตามเกณฑ์ Shariah Framework',
+        technicalSignal: 'Positive Growth',
+        technicalScore: 76,
+        fundamentalScore: 86,
+        badge: 'ตามหลักศาสนาอิสลาม',
+        suitableFor: 'สมาชิกมุสลิม หรือผู้ที่ต้องการลงทุนตามหลักจริยธรรมศาสนาอิสลาม'
+      },
+      {
+        id: 11,
+        code: 'AGGRESSIVE_65',
+        name: '11. แผนเชิงรุก 65',
+        category: 'lifecycle',
+        riskLevel: 6,
+        riskText: 'ปานกลางค่อนข้างสูง (ระดับ 6)',
+        expectedReturn: 7.6,
+        assetAllocation: 'ตราสารทุน (หุ้นไทยและหุ้นโลก) สูงสุดไม่เกิน 65% + ตราสารหนี้ 35%',
+        description: 'เน้นการลงทุนในหุ้นถึง 65% เพื่อเร่งการเติบโตของมูลค่าเงิน กบข. ให้สูงสุดในระยะยาว',
+        fundamentalAnalysis: 'สร้างการเติบโตของเงินต้นอย่างมีนัยสำคัญด้วยพลังของหุ้นส่วนใหญ่ เหมาะกับระยะยาวเกิน 10 ปีขึ้นไป',
+        technicalSignal: 'Bullish Momentum',
+        technicalScore: 87,
+        fundamentalScore: 90,
+        badge: 'สายเติบโตสร้างผลตอบแทน',
+        suitableFor: 'สมาชิกอายุน้อยกว่า 45 ปี ที่ต้องการเร่งยอดเงินเกษียณให้เติบโต'
+      },
+      {
+        id: 12,
+        code: 'PROPERTY_TH',
+        name: '12. แผนกองทุนอสังหาริมทรัพย์ไทย',
+        category: 'alternative',
+        riskLevel: 6,
+        riskText: 'สูง (ระดับ 6)',
+        expectedReturn: 6.2,
+        assetAllocation: 'กองทุนรวมอสังหาริมทรัพย์ กองทรัสต์ REITs และกองทุนโครงสร้างพื้นฐานไทย (100%)',
+        description: 'ลงทุนในอสังหาริมทรัพย์คุณภาพดี อาคารสำนักงาน ศูนย์การค้า คลังสินค้า สร้างรายได้จากค่าเช่า',
+        fundamentalAnalysis: 'จ่ายเงินปันผลสม่ำเสมอ 5.5-7.0% ต่อปี ได้รับอานิสงส์เชิงบวกอย่างมากเมื่อทิศทางดอกเบี้ยเริ่มปรับลดลง',
+        technicalSignal: 'Bottom Reversal / High Dividend Yield',
+        technicalScore: 83,
+        fundamentalScore: 88,
+        badge: 'รับเงินปันผลสูง',
+        suitableFor: 'สมาชิกที่ต้องการผลตอบแทนสม่ำเสมอในรูปแบบคล้ายเงินปันผลค่าเช่า'
+      },
+      {
+        id: 13,
+        code: 'GLOBAL_EQUITY',
+        name: '13. แผนหุ้นต่างประเทศ',
+        category: 'equity',
+        riskLevel: 7,
+        riskText: 'สูง (ระดับ 7)',
+        expectedReturn: 9.8,
+        assetAllocation: 'หุ้นบริษัทชั้นนำระดับโลก (สหรัฐฯ ยุโรป ญี่ปุ่น เอเชีย) 100%',
+        description: 'ลงทุนในหุ้นบริษัทชั้นนำระดับโลก เกาะกระแสเทคโนโลยี AI, Cloud, Semiconductor, Megatrends',
+        fundamentalAnalysis: 'ขับเคลื่อนด้วยบริษัทเทคโนโลยีชั้นนำที่มีการเติบโตของกำไรสูง เอาชนะเงินเฟ้อได้ดีที่สุดในระยะยาว',
+        technicalSignal: 'Strong Bullish / Uptrend EMA20 > EMA50',
+        technicalScore: 93,
+        fundamentalScore: 95,
+        badge: 'ผลตอบแทนสูงสุดระยะยาว',
+        suitableFor: 'สมาชิกอายุน้อย หรือผู้ที่ต้องการสร้างผลตอบแทนสูงสุดและทนความผันผวนได้'
+      },
+      {
+        id: 14,
+        code: 'THAI_EQUITY',
+        name: '14. แผนหุ้นไทย',
+        category: 'equity',
+        riskLevel: 7,
+        riskText: 'สูง (ระดับ 7)',
+        expectedReturn: 7.8,
+        assetAllocation: 'หุ้นบริษัทจดทะเบียนในตลาดหลักทรัพย์แห่งประเทศไทย (SET50 / SET100) 100%',
+        description: 'ลงทุนในหุ้นไทยชั้นนำ คัดเลือกหุ้นที่มีปัจจัยพื้นฐานแข็งแกร่งและมีศักยภาพการเติบโต',
+        fundamentalAnalysis: 'Valuation อยู่ในระดับต่ำ (P/E ต่ำกว่าค่าเฉลี่ย 10 ปี) หุ้นใหญ่มีอัตราเงินปันผลเฉลี่ย 3.8-4.5%',
+        technicalSignal: 'Sideways Accumulation / Support Zone',
+        technicalScore: 74,
+        fundamentalScore: 82,
+        badge: 'หุ้นไทย Valuation น่าสนใจ',
+        suitableFor: 'สมาชิกที่เชื่อมั่นในเศรษฐกิจไทยและต้องการลงทุนหุ้นในประเทศ'
+      }
+    ];
+
+    // =========================================================================
+    // ⚙️ Configuration & Supabase Initialization
+    // =========================================================================
+    const DEFAULT_SUPABASE_URL = 'https://pizemdhxnoajodatssrm.supabase.co';
+    const DEFAULT_SUPABASE_KEY = '';
+
+    let supabaseClient = null;
+    let currentUser = null;
+    let authMode = 'login';
+
+    // Application Local State
+    let userProfile = {
+      full_name: 'สมาชิก กบข.',
+      birth_date: '1994-01-15',
+      gov_start_date: '2018-05-01',
+      current_salary: 35000,
+      salary_growth_rate: 3.0,
+      retirement_goal: 5000000
+    };
+
+    let userPortfolio = {
+      total_balance: 450000,
+      saving_rate: 3.0,
+      is_diy_plan: false,
+      selected_standard_plan: '1. แผนสมดุลตามอายุ'
+    };
+
+    let diyAllocations = {
+      'global-equity': 45, // หุ้นต่างประเทศ
+      'th-equity': 20,     // หุ้นไทย
+      'fixed-income': 25,  // ตราสารหนี้
+      'gold': 10,          // ทองคำ
+      'money-market': 0    // ตลาดเงิน
+    };
+
+    let snapshotHistory = [];
+    let currentPlanFilter = 'all';
+
+    // Chart References
+    let retirementChartInstance = null;
+    let diyChartInstance = null;
+    let diyMomentumChartInstance = null;
+    let trackerChartInstance = null;
+
+    // =========================================================================
+    // 🎨 Theme Manager
+    // =========================================================================
+    function setTheme(themeName) {
+      document.body.className = `theme-${themeName} text-slate-800 flex flex-col min-h-screen pb-20 md:pb-0`;
+      localStorage.setItem('MYGPF_THEME', themeName);
+      
+      if (retirementChartInstance) {
+        let accentColor = '#F59E0B';
+        if (themeName === 'green') accentColor = '#10B981';
+        if (themeName === 'orange') accentColor = '#F97316';
+        if (themeName === 'purple') accentColor = '#8B5CF6';
+        if (themeName === 'pink') accentColor = '#EC4899';
+        retirementChartInstance.data.datasets[2].borderColor = accentColor;
+        retirementChartInstance.update();
+      }
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('MYGPF_THEME') || 'navy';
+      setTheme(savedTheme);
+    }
+
+    // =========================================================================
+    // 🚀 Init App on DOM Load
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      initSupabase();
+      initUIInputs();
+      initCharts();
+      renderAllPlansGrid();
+      runRealTimePlanAnalysis();
+      runRetirementSimulation();
+      updateDiyMetrics();
+      
+      document.getElementById('snap-date').value = new Date().toISOString().split('T')[0];
+    });
+
+    function initSupabase() {
+      const savedUrl = localStorage.getItem('MYGPF_SUPABASE_URL') || DEFAULT_SUPABASE_URL;
+      const savedKey = localStorage.getItem('MYGPF_SUPABASE_KEY') || DEFAULT_SUPABASE_KEY;
+
+      document.getElementById('input-supabase-url').value = savedUrl;
+      document.getElementById('input-supabase-key').value = savedKey;
+
+      if (savedUrl && savedKey) {
+        try {
+          supabaseClient = supabase.createClient(savedUrl, savedKey);
+          updateSupabaseStatus(true, 'เชื่อมต่อ Supabase แล้ว');
+          checkSession();
+        } catch (e) {
+          console.error("Supabase init error:", e);
+          updateSupabaseStatus(false, 'Supabase Key ไม่ถูกต้อง');
+        }
+      } else {
+        updateSupabaseStatus(false, 'โหมดตัวอย่าง (Demo)');
+      }
+    }
+
+    function updateSupabaseStatus(connected, message) {
+      const badge = document.getElementById('supabase-status-badge');
+      const text = document.getElementById('supabase-status-text');
+      text.innerText = message;
+      if (connected) {
+        badge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+        badge.querySelector('span').className = "w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5";
+      } else {
+        badge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-300 border border-amber-500/40";
+        badge.querySelector('span').className = "w-1.5 h-1.5 rounded-full bg-amber-400 mr-1.5 animate-pulse";
+      }
+    }
+
+    // =========================================================================
+    // 🧠 REAL-TIME DUAL-ENGINE PLAN ANALYZER (Technical & Fundamental Matrix)
+    // =========================================================================
+    function runRealTimePlanAnalysis() {
+      const age = calculateAge(userProfile.birth_date);
+      
+      // Calculate Personal Composite Score for each plan:
+      // Composite = (FundamentalScore * 0.45) + (TechnicalScore * 0.35) + (AgeFitScore * 0.20)
+      const scoredPlans = GPF_PLANS_DATABASE.map(plan => {
+        let ageFitScore = 70;
+        
+        if (age < 40) {
+          // Younger age -> High equity & Gold get boost
+          if (plan.code === 'GLOBAL_EQUITY' || plan.code === 'AGGRESSIVE_65' || plan.code === 'LIFE_PATH') ageFitScore = 98;
+          else if (plan.code === 'GOLD' || plan.code === 'THAI_EQUITY' || plan.code === 'PROPERTY_TH') ageFitScore = 88;
+          else if (plan.code === 'MONEY_MARKET_SHORT' || plan.code === 'TARGET_2569') ageFitScore = 40;
+        } else if (age <= 50) {
+          // Middle age -> Balanced plans & Global fixed income get boost
+          if (plan.code === 'LIFE_PATH' || plan.code === 'AGGRESSIVE_35' || plan.code === 'VAYUPAK') ageFitScore = 95;
+          else if (plan.code === 'GLOBAL_FIXED_INCOME' || plan.code === 'PROPERTY_TH' || plan.code === 'GOLD') ageFitScore = 88;
+        } else {
+          // Pre-retirement age (>50) -> Safe, income, Target date get boost
+          if (plan.code === 'LIFE_PATH' || plan.code === 'TARGET_2569' || plan.code === 'FIXED_INCOME_TH') ageFitScore = 98;
+          else if (plan.code === 'VAYUPAK' || plan.code === 'MONEY_MARKET_SHORT') ageFitScore = 92;
+          else if (plan.code === 'GLOBAL_EQUITY') ageFitScore = 45;
+        }
+
+        const compositeScore = Math.round((plan.fundamentalScore * 0.45) + (plan.technicalScore * 0.35) + (ageFitScore * 0.20));
+
+        return {
+          ...plan,
+          compositeScore,
+          ageFitScore
+        };
+      });
+
+      // Sort by Highest Composite Score
+      scoredPlans.sort((a, b) => b.compositeScore - a.compositeScore);
+
+      const top3 = scoredPlans.slice(0, 3);
+      renderTopRecommendedPlans(top3);
+      showToast('ประมวลผลวิเคราะห์ 14 แผน กบข. เรียลไทม์สำเร็จ', 'success');
+    }
+
+    function renderTopRecommendedPlans(top3) {
+      const container = document.getElementById('top-recommended-plans-grid');
+      const rankBadges = [
+        { rank: 'อันดับ 1', color: 'bg-amber-400 text-slate-950 font-bold', icon: '🥇' },
+        { rank: 'อันดับ 2', color: 'bg-slate-200 text-slate-800 font-bold', icon: '🥈' },
+        { rank: 'อันดับ 3', color: 'bg-amber-700 text-white font-bold', icon: '🥉' }
+      ];
+
+      container.innerHTML = top3.map((plan, idx) => `
+        <div class="bg-white rounded-2xl p-4 border-2 ${idx === 0 ? 'border-amber-400 shadow-lg' : 'border-slate-100'} space-y-2.5 transition hover:scale-[1.01]">
+          <div class="flex items-center justify-between">
+            <span class="text-xs px-2 py-0.5 rounded-full ${rankBadges[idx].color}">
+              ${rankBadges[idx].icon} ${rankBadges[idx].rank}
+            </span>
+            <span class="text-xs font-extrabold text-blue-900 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
+              คะแนนรวม: ${plan.compositeScore}/100
+            </span>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base">${plan.name}</h4>
+            <span class="text-[11px] text-slate-500 font-medium">${plan.riskText}</span>
+          </div>
+
+          <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+            ${plan.fundamentalAnalysis}
+          </p>
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+            <span class="text-emerald-700 font-bold">คาดการณ์: ~${plan.expectedReturn}% / ปี</span>
+            <button onclick="selectStandardPlan('${plan.name}', ${plan.expectedReturn})" class="theme-btn-primary text-white font-bold px-3 py-1.5 rounded-xl text-xs shadow-sm hover:opacity-90 transition">
+              เลือกแผนนี้
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAllPlansGrid() {
+      const grid = document.getElementById('all-plans-grid');
+      const searchTerm = document.getElementById('plan-search-input').value.toLowerCase().trim();
+
+      const filtered = GPF_PLANS_DATABASE.filter(plan => {
+        const matchCategory = (currentPlanFilter === 'all') || (plan.category === currentPlanFilter);
+        const matchSearch = plan.name.toLowerCase().includes(searchTerm) || 
+                            plan.description.toLowerCase().includes(searchTerm) || 
+                            plan.fundamentalAnalysis.toLowerCase().includes(searchTerm) ||
+                            plan.badge.toLowerCase().includes(searchTerm);
+        return matchCategory && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 bg-white rounded-2xl border border-slate-100">ไม่พบแผนการลงทุนที่ค้นหา</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(plan => `
+        <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 flex flex-col justify-between space-y-3.5 hover:border-blue-300 transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                ${plan.badge}
+              </span>
+              <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
+                ความเสี่ยง: ${plan.riskLevel}/8
+              </span>
+            </div>
+
+            <h3 class="font-bold text-slate-900 text-base leading-snug">${plan.name}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${plan.description}</p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70 space-y-1.5 text-xs">
+            <div class="text-[11px] text-slate-700">
+              <strong>สัดส่วนสินทรัพย์:</strong> ${plan.assetAllocation}
+            </div>
+            <div class="text-[11px] text-blue-900 border-t border-slate-200 pt-1.5">
+              <strong>สัญญาณเทคนิค:</strong> <span class="text-emerald-600 font-semibold">${plan.technicalSignal}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+            <div>
+              <span class="text-[11px] text-slate-400 block">ผลตอบแทนคาดการณ์</span>
+              <strong class="text-emerald-600 text-sm font-bold">~${plan.expectedReturn}% / ปี</strong>
+            </div>
+            <button onclick="selectStandardPlan('${plan.name}', ${plan.expectedReturn})" class="bg-slate-900 hover:bg-blue-900 text-white font-semibold px-3.5 py-2 rounded-xl text-xs transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-check"></i>
+              <span>เลือกแผนนี้</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterPlans(category) {
+      currentPlanFilter = category;
+      document.querySelectorAll('.plan-filter-btn').forEach(btn => {
+        btn.className = "plan-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition";
+      });
+      const activeBtn = document.getElementById('plan-filter-' + category);
+      if (activeBtn) activeBtn.className = "plan-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition";
+      renderAllPlansGrid();
+    }
+
+    function searchPlans() {
+      renderAllPlansGrid();
+    }
+
+    function selectStandardPlan(planName, expectedReturn) {
+      userPortfolio.is_diy_plan = false;
+      userPortfolio.selected_standard_plan = planName;
+      document.getElementById('card-current-plan').innerText = planName;
+      document.getElementById('card-plan-return').innerText = `~${expectedReturn}% / ปี`;
+
+      if (supabaseClient && currentUser) {
+        supabaseClient.from('portfolios').upsert({
+          user_id: currentUser.id,
+          is_diy_plan: false,
+          selected_standard_plan: planName
+        });
+      }
+
+      showToast(`เปลี่ยนเป็น "${planName}" เรียบร้อยแล้ว`, 'success');
+      switchTab('dashboard');
+      runRetirementSimulation();
+    }
+
+    // =========================================================================
+    // 🔐 Auth Management
+    // =========================================================================
+    async function checkSession() {
+      if (!supabaseClient) return;
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) {
+        currentUser = session.user;
+        onUserLoggedIn(currentUser);
+      }
+
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        currentUser = session ? session.user : null;
+        if (currentUser) {
+          onUserLoggedIn(currentUser);
+        } else {
+          onUserLoggedOut();
+        }
+      });
+    }
+
+    function onUserLoggedIn(user) {
+      const displayEl = document.getElementById('quick-user-status');
+      if (displayEl) displayEl.innerText = user.email;
+      
+      document.getElementById('auth-actions-nav').innerHTML = `
+        <span class="text-[11px] text-slate-300 hidden sm:inline"><i class="fa-solid fa-circle-user text-emerald-400"></i> ${user.email}</span>
+        <button onclick="handleSignOut()" class="bg-red-600/80 hover:bg-red-600 text-white px-2.5 py-1 rounded-lg text-xs transition">
+          ออก
+        </button>
+      `;
+      showToast('เข้าสู่ระบบสำเร็จแล้ว', 'success');
+      loadUserProfile();
+      loadUserSnapshots();
+    }
+
+    function onUserLoggedOut() {
+      const displayEl = document.getElementById('quick-user-status');
+      if (displayEl) displayEl.innerText = 'สมาชิก กบข. (Demo)';
+
+      document.getElementById('auth-actions-nav').innerHTML = `
+        <button onclick="openAuthModal('login')" class="bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded-lg text-xs font-medium transition">
+          เข้าสู่ระบบ
+        </button>
+      `;
+      showToast('ออกจากระบบเรียบร้อย', 'info');
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      if (!supabaseClient) {
+        openConfigModal();
+        showToast('กรุณากรอก Supabase Anon Key ก่อนเข้าใช้งาน', 'warning');
+        return;
+      }
+
+      const email = document.getElementById('auth-email').value;
+      const password = document.getElementById('auth-password').value;
+      const btn = document.getElementById('auth-submit-btn');
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> กำลังดำเนินการ...`;
+
+      try {
+        if (authMode === 'login') {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          closeAuthModal();
+        } else {
+          const { data, error } = await supabaseClient.auth.signUp({ email, password });
+          if (error) throw error;
+          showToast('สมัครสมาชิกสำเร็จ! กรุณาตรวจสอบอีเมลหากมีการยืนยัน', 'success');
+          closeAuthModal();
+        }
+      } catch (err) {
+        showToast(err.message || 'เกิดข้อผิดพลาดในการยืนยันตัวตน', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = authMode === 'login' ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก';
+      }
+    }
+
+    async function handleSignOut() {
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut();
+      }
+    }
+
+    // =========================================================================
+    // 💾 Database Operations (Supabase Sync)
+    // =========================================================================
+    async function loadUserProfile() {
+      if (!supabaseClient || !currentUser) return;
+      try {
+        const { data: profile } = await supabaseClient
+          .from('profiles')
+          .select('*')
+          .eq('id', currentUser.id)
+          .single();
+
+        if (profile) {
+          userProfile = { ...userProfile, ...profile };
+          updateProfileUI();
+        }
+
+        const { data: port } = await supabaseClient
+          .from('portfolios')
+          .select('*')
+          .eq('user_id', currentUser.id)
+          .single();
+
+        if (port) {
+          userPortfolio = { ...userPortfolio, ...port };
+          updatePortfolioUI();
+        }
+        
+        runRetirementSimulation();
+        runRealTimePlanAnalysis();
+      } catch (err) {
+        console.error("Load user data error:", err);
+      }
+    }
+
+    async function handleSaveProfile(e) {
+      e.preventDefault();
+      userProfile.full_name = document.getElementById('prof-full-name').value;
+      userProfile.birth_date = document.getElementById('prof-birth-date').value;
+      userProfile.gov_start_date = document.getElementById('prof-gov-date').value;
+      userProfile.current_salary = parseFloat(document.getElementById('prof-salary').value) || 35000;
+      userProfile.salary_growth_rate = parseFloat(document.getElementById('prof-growth-rate').value) || 3.0;
+      userProfile.retirement_goal = parseFloat(document.getElementById('prof-goal').value) || 5000000;
+
+      document.getElementById('sim-salary').value = userProfile.current_salary;
+      document.getElementById('sim-growth').value = userProfile.salary_growth_rate;
+
+      if (supabaseClient && currentUser) {
+        const { error } = await supabaseClient.from('profiles').upsert({
+          id: currentUser.id,
+          ...userProfile
+        });
+        if (error) {
+          showToast('บันทึกลง Supabase ล้มเหลว: ' + error.message, 'error');
+          return;
+        }
+      }
+
+      showToast('บันทึกข้อมูลส่วนตัวเรียบร้อยแล้ว', 'success');
+      updateProfileUI();
+      runRetirementSimulation();
+      runRealTimePlanAnalysis();
+    }
+
+    async function saveDiyPlanToSupabase() {
+      const total = Object.values(diyAllocations).reduce((a, b) => a + b, 0);
+      if (total !== 100) {
+        showToast('สัดส่วนต้องรวมกันได้ 100% พอดี (ปัจจุบัน ' + total + '%)', 'warning');
+        return;
+      }
+
+      if (!supabaseClient || !currentUser) {
+        showToast('บันทึกในเครื่องเรียบร้อย (เข้าสู่ระบบเพื่อบันทึกลง Cloud)', 'info');
+        return;
+      }
+
+      try {
+        const updates = [
+          { user_id: currentUser.id, fund_code: 'GLOBAL_EQUITY', allocation_percent: diyAllocations['global-equity'] },
+          { user_id: currentUser.id, fund_code: 'TH_EQUITY', allocation_percent: diyAllocations['th-equity'] },
+          { user_id: currentUser.id, fund_code: 'FIXED_INCOME', allocation_percent: diyAllocations['fixed-income'] },
+          { user_id: currentUser.id, fund_code: 'GOLD', allocation_percent: diyAllocations['gold'] },
+          { user_id: currentUser.id, fund_code: 'MONEY_MARKET', allocation_percent: diyAllocations['money-market'] }
+        ];
+
+        for (const item of updates) {
+          await supabaseClient.from('diy_allocations').upsert(item, { onConflict: 'user_id, fund_code' });
+        }
+
+        await supabaseClient.from('portfolios').upsert({
+          user_id: currentUser.id,
+          is_diy_plan: true
+        });
+
+        showToast('บันทึกแผน DIY ลงฐานข้อมูล Supabase สำเร็จแล้ว!', 'success');
+      } catch (err) {
+        showToast('เกิดข้อผิดพลาด: ' + err.message, 'error');
+      }
+    }
+
+    async function loadUserSnapshots() {
+      if (!supabaseClient || !currentUser) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from('portfolio_snapshots')
+          .select('*')
+          .eq('user_id', currentUser.id)
+          .order('snapshot_date', { ascending: true });
+
+        if (data) {
+          snapshotHistory = data;
+          renderSnapshotTable();
+          renderTrackerChart();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function handleSaveSnapshot(e) {
+      e.preventDefault();
+      const date = document.getElementById('snap-date').value;
+      const val = parseFloat(document.getElementById('snap-value').value);
+
+      if (!val || val <= 0) {
+        showToast('กรุณาระบุมูลค่ายอดเงินที่ถูกต้อง', 'warning');
+        return;
+      }
+
+      const newSnap = {
+        snapshot_date: date,
+        total_value: val
+      };
+
+      if (supabaseClient && currentUser) {
+        const { data, error } = await supabaseClient.from('portfolio_snapshots').insert({
+          user_id: currentUser.id,
+          ...newSnap
+        }).select();
+
+        if (error) {
+          showToast('บันทึกไม่สำเร็จ: ' + error.message, 'error');
+          return;
+        }
+        if (data && data[0]) newSnap.id = data[0].id;
+      } else {
+        newSnap.id = 'local_' + Date.now();
+      }
+
+      snapshotHistory.push(newSnap);
+      snapshotHistory.sort((a, b) => new Date(a.snapshot_date) - new Date(b.snapshot_date));
+      
+      userPortfolio.total_balance = val;
+      document.getElementById('card-current-balance').innerText = '฿ ' + formatMoney(val);
+
+      renderSnapshotTable();
+      renderTrackerChart();
+      runRetirementSimulation();
+      showToast('บันทึกยอดเงิน กบข. เรียบร้อยแล้ว', 'success');
+      document.getElementById('snap-value').value = '';
+    }
+
+    async function deleteSnapshot(id) {
+      if (supabaseClient && currentUser && !id.startsWith('local_')) {
+        await supabaseClient.from('portfolio_snapshots').delete().eq('id', id);
+      }
+      snapshotHistory = snapshotHistory.filter(s => s.id !== id);
+      renderSnapshotTable();
+      renderTrackerChart();
+      showToast('ลบรายการเรียบร้อย', 'info');
+    }
+
+    // =========================================================================
+    // 📊 Calculations & Simulation Engines
+    // =========================================================================
+    function calculateAge(birthDateStr) {
+      if (!birthDateStr) return 32;
+      const birth = new Date(birthDateStr);
+      const diff = Date.now() - birth.getTime();
+      return Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+    }
+
+    function runRetirementSimulation() {
+      const currentSalary = parseFloat(document.getElementById('sim-salary').value);
+      const savingRate = parseFloat(document.getElementById('sim-saving-rate').value);
+      const salaryGrowthRate = parseFloat(document.getElementById('sim-growth').value) / 100;
+      
+      document.getElementById('sim-salary-display').innerText = formatMoney(currentSalary) + ' ฿';
+      document.getElementById('sim-saving-rate-display').innerText = savingRate.toFixed(1) + ' %';
+      document.getElementById('sim-growth-display').innerText = (salaryGrowthRate * 100).toFixed(1) + ' %';
+      document.getElementById('card-saving-rate').innerText = savingRate.toFixed(1) + ' %';
+
+      const age = calculateAge(userProfile.birth_date);
+      const retirementAge = 60;
+      const yearsLeft = Math.max(1, retirementAge - age);
+
+      document.getElementById('sim-current-age').innerText = age + ' ปี';
+      document.getElementById('sim-years-left').innerText = yearsLeft + ' ปี';
+
+      const labels = [];
+      const dataCurrent = [];
+      const dataExtraSave = [];
+      const dataAdvisory = [];
+
+      let balCurrent = userPortfolio.total_balance;
+      let balExtra = userPortfolio.total_balance;
+      let balAdvisory = userPortfolio.total_balance;
+
+      let salary = currentSalary;
+      let totalMemberContrib = 0;
+
+      const rBase = 0.045; // 4.5%
+      const rAdvisory = 0.075; // 7.5%
+
+      labels.push('อายุ ' + age);
+      dataCurrent.push(balCurrent);
+      dataExtraSave.push(balExtra);
+      dataAdvisory.push(balAdvisory);
+
+      for (let y = 1; y <= yearsLeft; y++) {
+        const futureAge = age + y;
+        labels.push('อายุ ' + futureAge);
+
+        const baseMonthlyTotal = salary * (0.03 + 0.03 + 0.02);
+        const extraMonthlyTotal = salary * ((savingRate / 100) + 0.03 + 0.02);
+
+        totalMemberContrib += salary * (savingRate / 100) * 12;
+
+        balCurrent = (balCurrent + (baseMonthlyTotal * 12)) * (1 + rBase);
+        balExtra = (balExtra + (extraMonthlyTotal * 12)) * (1 + rBase);
+        balAdvisory = (balAdvisory + (extraMonthlyTotal * 12)) * (1 + rAdvisory);
+
+        dataCurrent.push(Math.round(balCurrent));
+        dataExtraSave.push(Math.round(balExtra));
+        dataAdvisory.push(Math.round(balAdvisory));
+
+        salary = salary * (1 + salaryGrowthRate);
+      }
+
+      const finalProjected = balAdvisory;
+      document.getElementById('sim-projected-total').innerText = '฿ ' + formatMoney(finalProjected);
+      document.getElementById('sim-total-principal').innerText = '฿ ' + (totalMemberContrib / 1000000).toFixed(2) + 'M';
+      document.getElementById('sim-total-returns').innerText = '฿ ' + ((finalProjected - totalMemberContrib) / 1000000).toFixed(2) + 'M';
+
+      const goal = userProfile.retirement_goal || 5000000;
+      const progressPct = Math.min(100, Math.round((userPortfolio.total_balance / goal) * 100));
+      document.getElementById('goal-progress-bar').style.width = progressPct + '%';
+
+      renderRetirementChart(labels, dataCurrent, dataExtraSave, dataAdvisory);
+    }
+
+    // =========================================================================
+    // 🎯 DIY Plan & Recommendation Engine
+    // =========================================================================
+    function handleDiyAllocationChange(changedKey) {
+      diyAllocations[changedKey] = parseInt(document.getElementById('slider-' + changedKey).value) || 0;
+      document.getElementById('num-' + changedKey).value = diyAllocations[changedKey];
+      updateDiyMetrics();
+    }
+
+    function syncSliderWithInput(key) {
+      diyAllocations[key] = parseInt(document.getElementById('num-' + key).value) || 0;
+      document.getElementById('slider-' + key).value = diyAllocations[key];
+      updateDiyMetrics();
+    }
+
+    function updateDiyMetrics() {
+      const total = Object.values(diyAllocations).reduce((a, b) => a + b, 0);
+      const totalDisplay = document.getElementById('total-allocation-display');
+      const badge = document.getElementById('allocation-total-badge');
+      
+      totalDisplay.innerText = total;
+
+      if (total === 100) {
+        badge.className = "px-3 py-1 rounded-xl font-bold text-xs sm:text-sm bg-emerald-100 text-emerald-800 border border-emerald-300";
+      } else {
+        badge.className = "px-3 py-1 rounded-xl font-bold text-xs sm:text-sm bg-red-100 text-red-800 border border-red-300 animate-pulse";
+      }
+
+      const rGlobal = 0.098;
+      const rTH = 0.078;
+      const rFixed = 0.035;
+      const rGold = 0.072;
+      const rMoney = 0.021;
+
+      const weightedReturn = (
+        (diyAllocations['global-equity'] * rGlobal) +
+        (diyAllocations['th-equity'] * rTH) +
+        (diyAllocations['fixed-income'] * rFixed) +
+        (diyAllocations['gold'] * rGold) +
+        (diyAllocations['money-market'] * rMoney)
+      ) / 100;
+
+      document.getElementById('diy-expected-return').innerText = (weightedReturn * 100).toFixed(2) + ' %';
+
+      const equityTotal = diyAllocations['global-equity'] + diyAllocations['th-equity'];
+      let riskText = 'ปานกลาง';
+      if (equityTotal >= 70) riskText = 'สูงมาก (หุ้นเกิน 70%)';
+      else if (equityTotal >= 50) riskText = 'ปานกลางค่อนข้างสูง';
+      else if (equityTotal >= 20) riskText = 'ปานกลางค่อนข้างต่ำ';
+      else riskText = 'ต่ำ (เน้นรักษาเงินต้น)';
+
+      document.getElementById('diy-risk-level').innerText = riskText;
+
+      renderDiyChart();
+    }
+
+    function applyPresetPlan(type) {
+      const age = calculateAge(userProfile.birth_date);
+      
+      if (type === 'recommended') {
+        if (age < 40) {
+          diyAllocations = { 'global-equity': 50, 'th-equity': 20, 'fixed-income': 20, 'gold': 10, 'money-market': 0 };
+        } else if (age <= 50) {
+          diyAllocations = { 'global-equity': 30, 'th-equity': 15, 'fixed-income': 45, 'gold': 10, 'money-market': 0 };
+        } else {
+          diyAllocations = { 'global-equity': 15, 'th-equity': 10, 'fixed-income': 65, 'gold': 5, 'money-market': 5 };
+        }
+        showToast('ปรับสัดส่วนตามคำแนะนำสำหรับสมาชิกอายุ ' + age + ' ปี เรียบร้อยแล้ว', 'success');
+      } else if (type === 'aggressive') {
+        diyAllocations = { 'global-equity': 60, 'th-equity': 20, 'fixed-income': 10, 'gold': 10, 'money-market': 0 };
+        showToast('เลือกแผนสายเติบโตเชิงรุก', 'info');
+      } else if (type === 'balanced') {
+        diyAllocations = { 'global-equity': 35, 'th-equity': 15, 'fixed-income': 40, 'gold': 10, 'money-market': 0 };
+        showToast('เลือกแผนสายสมดุล', 'info');
+      } else if (type === 'conservative') {
+        diyAllocations = { 'global-equity': 10, 'th-equity': 5, 'fixed-income': 75, 'gold': 5, 'money-market': 5 };
+        showToast('เลือกแผนสายปลอดภัย', 'info');
+      }
+
+      for (const [k, v] of Object.entries(diyAllocations)) {
+        if (document.getElementById('slider-' + k)) document.getElementById('slider-' + k).value = v;
+        if (document.getElementById('num-' + k)) document.getElementById('num-' + k).value = v;
+      }
+      updateDiyMetrics();
+    }
+
+    // =========================================================================
+    // 📊 Tactical Market & Technical Strategy Selector
+    // =========================================================================
+    function applyTacticalPlan(tacticalKey) {
+      document.querySelectorAll('.tactical-card').forEach(card => {
+        card.classList.remove('border-2', 'border-blue-500', 'bg-blue-50/50');
+        card.classList.add('border-slate-200');
+      });
+
+      const badge = document.getElementById('market-regime-status-badge');
+
+      if (tacticalKey === 'bull_growth') {
+        diyAllocations = { 'global-equity': 60, 'th-equity': 15, 'fixed-income': 15, 'gold': 10, 'money-market': 0 };
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span><span>Bullish / Risk-On</span>`;
+        badge.className = "px-2.5 py-1 rounded-xl font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center space-x-1";
+        showToast('เลือกแผน Tactical: หุ้นโลกเติบโตสูง (Tech Boom)', 'success');
+      } else if (tacticalKey === 'gold_inflation') {
+        diyAllocations = { 'global-equity': 25, 'th-equity': 10, 'fixed-income': 40, 'gold': 25, 'money-market': 0 };
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Inflation Hedge / Safe Haven</span>`;
+        badge.className = "px-2.5 py-1 rounded-xl font-bold bg-amber-100 text-amber-800 border border-amber-300 flex items-center space-x-1";
+        showToast('เลือกแผน Tactical: ป้องกันเงินเฟ้อ & สงคราม (เน้นทองคำ 25%)', 'success');
+      } else if (tacticalKey === 'value_dividend') {
+        diyAllocations = { 'global-equity': 20, 'th-equity': 30, 'fixed-income': 40, 'gold': 10, 'money-market': 0 };
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-500"></span><span>Value & Dividend Rotation</span>`;
+        badge.className = "px-2.5 py-1 rounded-xl font-bold bg-indigo-100 text-indigo-800 border border-indigo-300 flex items-center space-x-1";
+        showToast('เลือกแผน Tactical: ดอกเบี้ยสูง & หุ้นไทยปันผล (Value)', 'info');
+      } else if (tacticalKey === 'defensive_bear') {
+        diyAllocations = { 'global-equity': 10, 'th-equity': 0, 'fixed-income': 60, 'gold': 10, 'money-market': 20 };
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500"></span><span>Bearish / Defensive Guard</span>`;
+        badge.className = "px-2.5 py-1 rounded-xl font-bold bg-slate-200 text-slate-800 border border-slate-300 flex items-center space-x-1";
+        showToast('เลือกแผน Tactical: ตลาดผันผวน / หลบภัย (เน้นรักษาเงินต้น)', 'warning');
+      }
+
+      for (const [k, v] of Object.entries(diyAllocations)) {
+        if (document.getElementById('slider-' + k)) document.getElementById('slider-' + k).value = v;
+        if (document.getElementById('num-' + k)) document.getElementById('num-' + k).value = v;
+      }
+      updateDiyMetrics();
+    }
+
+    function copyDiyPlanToClipboard() {
+      const text = `สัดส่วนแผนผสมเอง กบข. (DIY) จากแอป กบข. Smart Advisory (โดย BCLC23):
+- หุ้นต่างประเทศ: ${diyAllocations['global-equity']}%
+- หุ้นไทย: ${diyAllocations['th-equity']}%
+- ตราสารหนี้: ${diyAllocations['fixed-income']}%
+- ทองคำ: ${diyAllocations['gold']}%
+- ตลาดเงิน: ${diyAllocations['money-market']}%
+(รวม 100%)`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('คัดลอกสัดส่วนแล้ว! เปิดแอป My GPF เพื่อเปลี่ยนแผนได้เลย', 'success');
+      }).catch(() => {
+        showToast('ไม่สามารถคัดลอกได้ กรุณาลองใหม่', 'error');
+      });
+    }
+
+    // =========================================================================
+    // 📈 Chart.js Renderers
+    // =========================================================================
+    function initCharts() {
+      const ctx1 = document.getElementById('retirementGrowthChart').getContext('2d');
+      retirementChartInstance = new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: 'พอร์ตเดิม (สะสม 3%)',
+              borderColor: '#94A3B8',
+              backgroundColor: 'rgba(148, 163, 184, 0.08)',
+              borderDash: [5, 5],
+              data: [],
+              tension: 0.3
+            },
+            {
+              label: 'พอร์ตออมเพิ่ม',
+              borderColor: '#10B981',
+              backgroundColor: 'rgba(16, 185, 129, 0.08)',
+              data: [],
+              tension: 0.3
+            },
+            {
+              label: 'พอร์ตแผนแนะนำ DIY',
+              borderColor: '#F59E0B',
+              backgroundColor: 'rgba(245, 158, 11, 0.15)',
+              fill: true,
+              data: [],
+              tension: 0.3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            y: {
+              ticks: {
+                callback: function(val) { return '฿' + (val / 1000000).toFixed(1) + 'M'; }
+              }
+            }
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label: function(ctx) { return ctx.dataset.label + ': ฿' + formatMoney(ctx.raw); }
+              }
+            }
+          }
+        }
+      });
+
+      const ctx2 = document.getElementById('diyAllocationChart').getContext('2d');
+      diyChartInstance = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ['หุ้นต่างประเทศ', 'หุ้นไทย', 'ตราสารหนี้', 'ทองคำ', 'ตลาดเงิน'],
+          datasets: [{
+            data: [45, 20, 25, 10, 0],
+            backgroundColor: ['#2563EB', '#6366F1', '#10B981', '#F59E0B', '#94A3B8'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+          }
+        }
+      });
+
+      // 3. Technical Momentum Bar Chart
+      const ctxMomentum = document.getElementById('diyMomentumChart').getContext('2d');
+      diyMomentumChartInstance = new Chart(ctxMomentum, {
+        type: 'bar',
+        data: {
+          labels: ['หุ้นโลก', 'หุ้นไทย', 'ตราสารหนี้', 'ทองคำ', 'ตลาดเงิน'],
+          datasets: [
+            {
+              label: 'ผลตอบแทนคาดการณ์ (% ต่อปี)',
+              data: [9.8, 7.8, 3.5, 7.2, 2.1],
+              backgroundColor: ['rgba(37, 99, 235, 0.8)', 'rgba(99, 102, 241, 0.8)', 'rgba(16, 185, 129, 0.8)', 'rgba(245, 158, 11, 0.8)', 'rgba(148, 163, 184, 0.8)'],
+              borderRadius: 6
+            },
+            {
+              label: 'คะแนนโมเมนตัมเทคนิคอล (0-100)',
+              data: [93, 74, 78, 94, 50],
+              type: 'line',
+              borderColor: '#EC4899',
+              backgroundColor: 'rgba(236, 72, 153, 0.1)',
+              yAxisID: 'y1',
+              tension: 0.3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { callback: function(v) { return v + '%'; } }
+            },
+            y1: {
+              position: 'right',
+              beginAtZero: true,
+              max: 100,
+              grid: { drawOnChartArea: false },
+              ticks: { callback: function(v) { return v + ' pts'; } }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+          }
+        }
+      });
+
+      // 4. Tracker Chart
+      const ctx3 = document.getElementById('trackerChart').getContext('2d');
+      trackerChartInstance = new Chart(ctx3, {
+        type: 'line',
+        data: {
+          labels: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.'],
+          datasets: [{
+            label: 'มูลค่าพอร์ตจริง (บาท)',
+            borderColor: '#2563EB',
+            backgroundColor: 'rgba(37, 99, 235, 0.12)',
+            fill: true,
+            data: [420000, 432000, 441000, 450000],
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              ticks: {
+                callback: function(val) { return '฿' + (val / 1000).toFixed(0) + 'k'; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function toggleDiyChartView(view) {
+      const donutContainer = document.getElementById('diy-chart-donut-container');
+      const barContainer = document.getElementById('diy-chart-bar-container');
+      const btnDonut = document.getElementById('btn-chart-view-donut');
+      const btnBar = document.getElementById('btn-chart-view-bar');
+
+      if (view === 'donut') {
+        donutContainer.classList.remove('hidden');
+        barContainer.classList.add('hidden');
+        btnDonut.className = "px-2 py-1 rounded-md bg-white text-slate-900 shadow-xs";
+        btnBar.className = "px-2 py-1 rounded-md hover:text-slate-900";
+        if (diyChartInstance) diyChartInstance.resize();
+      } else {
+        donutContainer.classList.add('hidden');
+        barContainer.classList.remove('hidden');
+        btnBar.className = "px-2 py-1 rounded-md bg-white text-slate-900 shadow-xs";
+        btnDonut.className = "px-2 py-1 rounded-md hover:text-slate-900";
+        if (diyMomentumChartInstance) diyMomentumChartInstance.resize();
+      }
+    }
+
+    function renderRetirementChart(labels, d1, d2, d3) {
+      if (!retirementChartInstance) return;
+      retirementChartInstance.data.labels = labels;
+      retirementChartInstance.data.datasets[0].data = d1;
+      retirementChartInstance.data.datasets[1].data = d2;
+      retirementChartInstance.data.datasets[2].data = d3;
+      retirementChartInstance.update();
+    }
+
+    function renderDiyChart() {
+      if (!diyChartInstance) return;
+      diyChartInstance.data.datasets[0].data = [
+        diyAllocations['global-equity'],
+        diyAllocations['th-equity'],
+        diyAllocations['fixed-income'],
+        diyAllocations['gold'],
+        diyAllocations['money-market']
+      ];
+      diyChartInstance.update();
+    }
+
+    function renderTrackerChart() {
+      if (!trackerChartInstance) return;
+      if (snapshotHistory.length === 0) {
+        trackerChartInstance.data.labels = ['ไม่มีข้อมูล'];
+        trackerChartInstance.data.datasets[0].data = [0];
+      } else {
+        trackerChartInstance.data.labels = snapshotHistory.map(s => s.snapshot_date);
+        trackerChartInstance.data.datasets[0].data = snapshotHistory.map(s => s.total_value);
+      }
+      trackerChartInstance.update();
+    }
+
+    function renderSnapshotTable() {
+      const tbody = document.getElementById('snapshots-table-body');
+      const countEl = document.getElementById('tracker-count');
+      const growthEl = document.getElementById('tracker-growth');
+
+      countEl.innerText = snapshotHistory.length + ' รายการ';
+
+      if (snapshotHistory.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center py-6 text-slate-400">ยังไม่มีข้อมูลบันทึกประวัติ</td></tr>`;
+        growthEl.innerText = '+0.00%';
+        return;
+      }
+
+      if (snapshotHistory.length >= 2) {
+        const last = snapshotHistory[snapshotHistory.length - 1].total_value;
+        const prev = snapshotHistory[snapshotHistory.length - 2].total_value;
+        const pct = ((last - prev) / prev) * 100;
+        growthEl.innerText = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+        growthEl.className = pct >= 0 ? 'text-emerald-600 font-bold' : 'text-red-600 font-bold';
+      }
+
+      tbody.innerHTML = snapshotHistory.slice().reverse().map((snap) => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-2.5 px-3 sm:px-4 font-medium text-slate-900">${snap.snapshot_date}</td>
+          <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-800">฿ ${formatMoney(snap.total_value)}</td>
+          <td class="py-2.5 px-3 sm:px-4 text-emerald-600 font-semibold"><i class="fa-solid fa-arrow-trend-up"></i> บันทึกแล้ว</td>
+          <td class="py-2.5 px-3 sm:px-4 text-right">
+            <button onclick="deleteSnapshot('${snap.id}')" class="text-red-500 hover:text-red-700 p-1">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 🎨 UI Helpers & Navigation
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      // Desktop Tab Buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-white/20', 'text-white', 'shadow-sm');
+        btn.classList.add('text-white/80');
+      });
+      const activeBtn = document.getElementById('nav-btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white/20', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('text-white/80');
+      }
+
+      // Mobile Bottom Tab Buttons
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        btn.classList.remove('text-blue-600', 'font-bold');
+        btn.classList.add('text-slate-500');
+      });
+      const activeMobileBtn = document.getElementById('mobile-tab-' + tabId);
+      if (activeMobileBtn) {
+        activeMobileBtn.classList.remove('text-slate-500');
+        activeMobileBtn.classList.add('text-blue-600', 'font-bold');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabId === 'dashboard' && retirementChartInstance) retirementChartInstance.resize();
+      if (tabId === 'diy') {
+        if (diyChartInstance) diyChartInstance.resize();
+        if (diyMomentumChartInstance) diyMomentumChartInstance.resize();
+      }
+      if (tabId === 'tracker' && trackerChartInstance) trackerChartInstance.resize();
+    }
+
+    function initUIInputs() {
+      updateProfileUI();
+      updatePortfolioUI();
+    }
+
+    function updateProfileUI() {
+      document.getElementById('prof-full-name').value = userProfile.full_name || '';
+      document.getElementById('prof-birth-date').value = userProfile.birth_date || '1994-01-15';
+      document.getElementById('prof-gov-date').value = userProfile.gov_start_date || '2018-05-01';
+      document.getElementById('prof-salary').value = userProfile.current_salary || 35000;
+      document.getElementById('prof-growth-rate').value = userProfile.salary_growth_rate || 3.0;
+      document.getElementById('prof-goal').value = userProfile.retirement_goal || 5000000;
+      document.getElementById('card-retirement-goal').innerText = '฿ ' + formatMoney(userProfile.retirement_goal || 5000000);
+    }
+
+    function updatePortfolioUI() {
+      document.getElementById('card-current-balance').innerText = '฿ ' + formatMoney(userPortfolio.total_balance);
+      document.getElementById('card-current-plan').innerText = userPortfolio.is_diy_plan ? 'แผนผสมเอง (DIY)' : (userPortfolio.selected_standard_plan || '1. แผนสมดุลตามอายุ');
+      document.getElementById('card-saving-rate').innerText = (userPortfolio.saving_rate || 3).toFixed(1) + ' %';
+    }
+
+    function resetSimulationParams() {
+      document.getElementById('sim-salary').value = userProfile.current_salary || 35000;
+      document.getElementById('sim-saving-rate').value = 3;
+      document.getElementById('sim-growth').value = 3;
+      runRetirementSimulation();
+      showToast('รีเซ็ตตัวแปรจำลองแล้ว', 'info');
+    }
+
+    function formatMoney(num) {
+      if (!num) return '0';
+      return Number(num).toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      let bg = 'bg-slate-900 text-white';
+      let icon = 'fa-info-circle text-blue-400';
+      if (type === 'success') { bg = 'bg-slate-900 text-white border-l-4 border-emerald-500'; icon = 'fa-circle-check text-emerald-400'; }
+      if (type === 'warning') { bg = 'bg-slate-900 text-white border-l-4 border-amber-500'; icon = 'fa-triangle-exclamation text-amber-400'; }
+      if (type === 'error') { bg = 'bg-slate-900 text-white border-l-4 border-red-500'; icon = 'fa-circle-xmark text-red-400'; }
+
+      toast.className = `${bg} px-3.5 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm flex items-center space-x-2 transition-all transform duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-sm"></i> <span>${message}</span>`;
+      
+      container.appendChild(toast);
+      setTimeout(() => { toast.classList.remove('translate-y-2', 'opacity-0'); }, 10);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // Modal Control Helpers
+    function openConfigModal() { document.getElementById('config-modal').classList.remove('hidden'); }
+    function closeConfigModal() { document.getElementById('config-modal').classList.add('hidden'); }
+    
+    function saveSupabaseConfig() {
+      const url = document.getElementById('input-supabase-url').value.trim();
+      const key = document.getElementById('input-supabase-key').value.trim();
+      if (!url || !key) {
+        showToast('กรุณาระบุทั้ง Supabase URL และ Key', 'warning');
+        return;
+      }
+      localStorage.setItem('MYGPF_SUPABASE_URL', url);
+      localStorage.setItem('MYGPF_SUPABASE_KEY', key);
+      closeConfigModal();
+      initSupabase();
+      showToast('บันทึกการตั้งค่า Supabase เรียบร้อยแล้ว', 'success');
+    }
+
+    function openAuthModal(mode = 'login') {
+      authMode = mode;
+      document.getElementById('auth-modal-title').innerText = mode === 'login' ? 'เข้าสู่ระบบ (Sign In)' : 'สมัครสมาชิกใหม่ (Register)';
+      document.getElementById('auth-submit-btn').innerText = mode === 'login' ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก';
+      document.getElementById('auth-toggle-prompt').innerText = mode === 'login' ? 'ยังไม่มีบัญชีใช่หรือไม่?' : 'มีบัญชีอยู่แล้ว?';
+      document.getElementById('auth-toggle-btn').innerText = mode === 'login' ? 'สมัครสมาชิกใหม่' : 'เข้าสู่ระบบ';
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+    function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+    function toggleAuthMode() {
+      openAuthModal(authMode === 'login' ? 'register' : 'login');
+    }
+  </script>
+
+</body>
+</html>
